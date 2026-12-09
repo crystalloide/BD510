@@ -26,7 +26,20 @@ Résultat attendu : `bd510-postgres` *(healthy)*. Les moteurs d'un hand-lab pré
 
 ## Partie A – Deux sessions (2 min)
 
-Ouvrez **deux terminaux** côte à côte, appelés **T1** et **T2**, et lancez dans chacun :
+Ouvrez **deux terminaux** côte à côte, appelés **T1** et **T2**, et lancez dans **chacun** :
+
+
+```bash
+su - user     # mot de passe user
+```
+```bash
+cd ~/BD510
+```
+```bash
+source scripts/bd510-env.sh         # fonctions lab / pg / rcli / msh / cql / nt / cyp / es
+```
+
+Puis : 
 
 ```bash
 pg
