@@ -1,6 +1,7 @@
 ## BD510 – Démonstrations formateur (D1 à D5)
 
 > Cinq démonstrations de 10 à 15 min, intégrées aux créneaux de cours de l'horogramme.
+>
 > Environnement : le même que celui des stagiaires (`source ~/BD510/scripts/bd510-env.sh`), plus la pile du dépôt **crystalloide/HDD** pour HBase (D4).
 
 | Démo | Moment | Diapositives v1.1 | Durée |
