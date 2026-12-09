@@ -36,6 +36,12 @@ db.phrases.aggregate([
 
 Résultat attendu : `chat 3`, `chien 2`, `oiseau 1`, exactement le schéma de la diapositive 46. Le même calcul en Python, étape par étape :
 
+On resort du shell mongoDB (mongosh) : 
+
+```bash
+exit
+```
+
 ```bash
 python3 - <<'EOF'
 from functools import reduce
