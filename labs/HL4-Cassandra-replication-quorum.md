@@ -105,10 +105,12 @@ for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf1 s
 nt getendpoints hl4_rf3 soldes alice
 ```
 
-Résultat attendu : avec `dc1: 3`, chaque nœud possède 100 % des données (`Owns (effective)`) et `alice` a 3 répliques ; avec `dc1: 1`, chaque compte est sur **un seul** nœud, réparti selon son jeton. **Repérez un compte hébergé sur `cass3`.**
+Résultat attendu : avec `dc1: 3`, chaque nœud possède 100 % des données (`Owns (effective)`) et `alice` a 3 répliques ; avec `dc1: 1`, chaque compte est sur **un seul** nœud, réparti selon son jeton. 
+
+**Repérez au moins une partition hébergée sur `cass3`.** :
 
 ```bash
-nt getendpoints hl4_rf1 soldes alice
+for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf3 soldes $k)"; done
 ```
 ---
 
