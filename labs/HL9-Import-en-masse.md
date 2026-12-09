@@ -44,8 +44,14 @@ Complétez avant de charger :
 time docker exec bd510-mongo mongoimport --username bd510 --password "${MONGO_PASSWORD}" \
   --authenticationDatabase admin --db bd510 --collection commandes_import --drop \
   --type csv --headerline --file /data/import/commandes.csv
+```
+```bash
 msh --eval 'db.commandes_import.countDocuments()'
+```
+```bash
 msh --eval 'db.commandes_import.findOne()'
+```
+```bash
 msh --eval 'db.commandes_import.createIndex({ client_id: 1 }); db.commandes_import.countDocuments({ client_id: 42 })'
 ```
 
@@ -63,11 +69,15 @@ cql
 CREATE TABLE IF NOT EXISTS bd510.commandes_import (
   commande_id int PRIMARY KEY, client_id int, date date, produit text, categorie text,
   quantite int, prix_unitaire double, montant double, statut text);
-
+```
+```cql
 COPY bd510.commandes_import (commande_id, client_id, date, produit, categorie, quantite, prix_unitaire, montant, statut)
   FROM '/data/import/commandes.csv' WITH HEADER = true;
-
+```
+```cql
 SELECT COUNT(*) FROM bd510.commandes_import;
+```
+```cql
 SELECT * FROM bd510.commandes_import WHERE commande_id = 66;
 ```
 
@@ -84,10 +94,20 @@ Conversion du CSV au format NDJSON de l'API `_bulk` (une ligne d'action, une lig
 ```bash
 cd ~/BD510
 python3 scripts/csv2json.py es-bulk data/commandes.csv --index commandes_import --id commande_id > /tmp/commandes.ndjson
+```
+```bash
 head -2 /tmp/commandes.ndjson
+```
+```bash
 time esbulk '/_bulk?refresh=true&filter_path=errors,took' /tmp/commandes.ndjson
+```
+```bash
 es GET '/commandes_import/_count'
+```
+```bash
 es GET '/commandes_import/_mapping?filter_path=*.mappings.properties.date,*.mappings.properties.produit'
+```
+```bash
 es POST '/commandes_import/_search?size=0&filter_path=aggregations' -d '{
   "aggs": {"ca_par_categorie": {"terms": {"field": "categorie.keyword"}, "aggs": {"ca": {"sum": {"field": "montant"}}}}}}'
 ```
