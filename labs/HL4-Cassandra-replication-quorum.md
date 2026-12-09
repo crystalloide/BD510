@@ -318,6 +318,11 @@ lab cassandra-solo
 
 `lab cassandra-solo` lance `nodetool decommission --force` sur `cass3` puis sur `cass2` : chaque nœud transfère ses données aux nœuds restants, puis quitte l'anneau. L'option `--force` est nécessaire car les keyspaces système `system_distributed` (3 répliques) et `system_traces` (2 répliques) resteront sous-répliqués sur un anneau d'un seul nœud. Le script supprime ensuite les conteneurs et volumes de `cass2` et `cass3` : un nouveau `lab HL4` repartira de nœuds neufs.
 
+
+```bash
+nt status
+```
+
 Résultat attendu : une seule ligne `UN`, celle de `cass1`. Si vous oubliez cette partie, le premier `lab` suivant qui utilise `cass1` (HL7a, HL8, HL9) retire lui-même `cass2` et `cass3`.
 
 ## Questions
