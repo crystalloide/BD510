@@ -60,6 +60,10 @@ INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('emma', 90);
 SELECT compte, token(compte) FROM hl4_rf1.soldes;
 ```
 
+```cql
+exit
+```
+
 Le jeton (*token*) est le hachage Murmur3 de la clé de partition : c'est lui qui la place sur l'anneau. Dans un terminal **bash** :
 
 ```bash
