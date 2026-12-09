@@ -47,6 +47,16 @@ find . \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +   # droits d'exéc
 ```bash
 ./scripts/check-prereqs.sh          # prérequis (HL00)
 ```
+
+Si besoin : 
+```bash
+sudo apt install python3.12-venv
+```
+
+```bash
+python3 -m venv ~/BD510/.venv && ~/BD510/.venv/bin/pip install pymongo
+```
+
 ```bash
 source scripts/bd510-env.sh         # fonctions lab / pg / rcli / msh / cql / nt / cyp / es
 ```
