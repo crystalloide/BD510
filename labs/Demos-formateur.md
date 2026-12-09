@@ -31,16 +31,7 @@ db.phrases.aggregate([
 ])
 ```
 
-
 Résultat attendu : `chat 3`, `chien 2`, `oiseau 1`, exactement le schéma de la diapositive 46. Le même calcul en Python, étape par étape :
-
-On ressort du shell mongosh : 
-
-```bash
-exit
-```
-
-Et on fait la même chose en python : 
 
 ```bash
 python3 - <<'EOF'
@@ -54,11 +45,7 @@ print({mot: reduce(lambda a, b: a + b, uns) for mot, uns in groupes.items()})   
 EOF
 ```
 
-> Message :
-> 
-> `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pipeline d'agrégation
-> 
-> Spark généralise le même principe en mémoire.
+Message : `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pipeline d'agrégation ; Spark généralise le même principe en mémoire.
 
 ---
 
@@ -100,26 +87,66 @@ Message : les 2 880 mesures sont regroupées en *buckets* compressés par capteu
 
 ## D3 – Bascule d'un replica set MongoDB
 
-Préparation (avant la séance, 1,5 Go de RAM) : `~/BD510/scripts/set-profiles.sh +rs && (cd ~/BD510/docker && docker compose up -d)`.
+Le replica set (`mongo-rs1` à `mongo-rs3`) appartient au profil Compose `rs`, qui n'est **pas** démarré par défaut. Il ajoute environ 1,5 Go de mémoire.
+
+**Étape 1 – Démarrer le replica set** (avant la séance, 2 min) :
 
 ```bash
-docker exec -it bd510-mongo-rs1 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
-```
-```bash
-docker stop bd510-mongo-rs1        # si mongo-rs1 est le primaire
-sleep 12
-docker exec -it bd510-mongo-rs2 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
-```
-```bash
-docker start bd510-mongo-rs1
+source ~/BD510/scripts/bd510-env.sh      # retire du shell une ancienne variable COMPOSE_PROFILES
+~/BD510/scripts/set-profiles.sh +rs      # ajoute le profil rs aux profils actifs
+cd ~/BD510/docker && docker compose up -d
+docker ps --format '{{.Names}}\t{{.Status}}' | grep mongo-rs
+docker logs bd510-mongo-rs-init
 ```
 
-Message : élection en une dizaine de secondes (`electionTimeoutMillis` = 10 s), majorité de 2 votants sur 3. Détails et questions : HL5.
+Résultat attendu : `bd510-mongo-rs1`, `bd510-mongo-rs2` et `bd510-mongo-rs3` sont `Up`, et le journal de `bd510-mongo-rs-init` affiche `replica set rs0 initialise` (ce conteneur s'arrête ensuite : c'est normal). Si `set-profiles.sh` affiche un avertissement `ATTENTION : COMPOSE_PROFILES ... masque docker/.env`, lancez `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`.
 
+**Étape 2 – Repérer le primaire** (en séance) :
 
 ```bash
-exit
+PRIMAIRE=$(docker exec bd510-mongo-rs1 mongosh --quiet --eval 'db.hello().primary' | grep -o 'mongo-rs[1-3]')
+echo "Primaire : ${PRIMAIRE}"
+docker exec bd510-mongo-rs1 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
 ```
+
+Résultat attendu : un membre `PRIMARY`, deux `SECONDARY`. Si `Primaire :` est vide, l'élection initiale n'est pas terminée : attendez 10 secondes et relancez.
+
+**Étape 3 – Écrire avec un accusé de majorité** :
+
+```bash
+docker exec "bd510-${PRIMAIRE}" mongosh --quiet --eval \
+  'db.getSiblingDB("d3").ventes.insertOne({ produit: "Clavier" }, { writeConcern: { w: "majority" } })'
+```
+
+**Étape 4 – Arrêter le primaire et observer l'élection** :
+
+```bash
+docker stop "bd510-${PRIMAIRE}"
+TEMOIN=$(for m in mongo-rs1 mongo-rs2 mongo-rs3; do [ "$m" != "${PRIMAIRE}" ] && echo "$m" && break; done)
+sleep 15
+docker exec "bd510-${TEMOIN}" mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
+```
+
+Résultat attendu : l'ancien primaire est `(not reachable/healthy)` et l'un des deux autres membres est devenu `PRIMARY`.
+
+**Étape 5 – Retour de l'ancien primaire** :
+
+```bash
+docker start "bd510-${PRIMAIRE}"
+sleep 15
+docker exec "bd510-${TEMOIN}" mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
+```
+
+Résultat attendu : l'ancien primaire revient comme `SECONDARY` ; il ne reprend pas sa place automatiquement.
+
+**Étape 6 – Libérer la mémoire** (après la démonstration) :
+
+```bash
+~/BD510/scripts/set-profiles.sh -rs
+cd ~/BD510/docker && docker compose stop mongo-rs1 mongo-rs2 mongo-rs3
+```
+
+Message : élection en une dizaine de secondes (`electionTimeoutMillis` = 10 s), majorité de 2 votants sur 3 ; une écriture confirmée en `w: "majority"` survit à la bascule. Détails et questions : HL5.
 
 ---
 

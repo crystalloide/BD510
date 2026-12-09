@@ -14,12 +14,14 @@
 ## Partie A – Démarrer le replica set (5 min)
 
 ```bash
+source ~/BD510/scripts/bd510-env.sh      # retire du shell une ancienne variable COMPOSE_PROFILES
 ~/BD510/scripts/set-profiles.sh +rs
 cd ~/BD510/docker && docker compose up -d
+docker ps --format '{{.Names}}\t{{.Status}}' | grep mongo-rs
 docker logs bd510-mongo-rs-init
 ```
 
-Résultat attendu : `replica set rs0 initialise`. Le conteneur `bd510-mongo-rs-init` s'arrête ensuite : c'est normal, il ne sert qu'une fois.
+Résultat attendu : trois conteneurs `bd510-mongo-rs1` à `bd510-mongo-rs3` `Up`, et `replica set rs0 initialise`. Le conteneur `bd510-mongo-rs-init` s'arrête ensuite : c'est normal, il ne sert qu'une fois. Si `set-profiles.sh` affiche un avertissement sur `COMPOSE_PROFILES`, lancez `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`.
 
 ---
 
@@ -67,6 +69,7 @@ Résultat attendu : l'ancien primaire revient comme **secondaire**, rattrape son
 ## Partie D – Arrêt (2 min)
 
 ```bash
+~/BD510/scripts/set-profiles.sh -rs
 cd ~/BD510/docker && docker compose stop mongo-rs1 mongo-rs2 mongo-rs3
 ```
 

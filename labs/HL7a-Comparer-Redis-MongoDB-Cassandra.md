@@ -20,6 +20,12 @@ Pour chaque case : **possible ?** **simple ?** **index ou table supplémentaire 
 
 ## Partie A – Démarrer le jour 2 et charger les données (5 min)
 
+Rechargez d'abord les fonctions d'aide (elles retirent du shell une éventuelle variable `COMPOSE_PROFILES` qui masquerait le fichier `docker/.env`) :
+
+```bash
+source ~/BD510/scripts/bd510-env.sh
+```
+
 Poste à **12 Go ou plus** (anneau de 3 nœuds conservé) :
 
 ```bash
@@ -40,7 +46,9 @@ cd ~/BD510/docker && docker compose up -d
 ~/BD510/scripts/load-hl7.sh redis mongo cassandra
 ```
 
-Résultat attendu : `errors: 0` pour Redis, `50 clients, 300 commandes` pour MongoDB, `50 rows imported` et `300 rows imported` pour Cassandra.
+Vérifiez que `bd510-neo4j` et `bd510-elasticsearch` apparaissent dans `docker ps` (sinon : `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`).
+
+Résultat attendu du chargement : `errors: 0` pour Redis, `50 clients, 300 commandes` pour MongoDB, `50 rows imported` et `300 rows imported` pour Cassandra.
 
 Modèles chargés :
 

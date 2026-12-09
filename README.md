@@ -1,4 +1,4 @@
-# BD510 - Les fondamentaux du NoSQL
+# BD510 – Les fondamentaux du NoSQL
 
 Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales familles NoSQL et les comparer au relationnel, chaque hand-lab durant **30 minutes au plus**.
 

@@ -17,11 +17,16 @@
 export BD510_HOME="${BD510_HOME:-${HOME}/BD510}"
 export ES_URL="http://localhost:9200"
 
+# Seuls les mots de passe sont exportes. COMPOSE_PROFILES, les versions et la memoire restent
+# lus par docker compose dans docker/.env : une variable exportee dans le shell masquerait
+# le fichier (priorite du shell), et set-profiles.sh serait sans effet.
+unset COMPOSE_PROFILES POSTGRES_VERSION REDIS_VERSION MONGO_VERSION CASSANDRA_VERSION \
+      NEO4J_VERSION ES_VERSION BIND_IP CASSANDRA_HEAP CASSANDRA_MEM_LIMIT ES_HEAP ES_MEM_LIMIT
 if [[ -f "${BD510_HOME}/docker/.env" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "${BD510_HOME}/docker/.env"
-  set +a
+  while IFS='=' read -r _k _v; do
+    [[ "${_k}" =~ ^(PG|REDIS|MONGO|NEO4J|ELASTIC)_PASSWORD$ ]] && export "${_k}=${_v}"
+  done < "${BD510_HOME}/docker/.env"
+  unset _k _v
 else
   echo "BD510 : ${BD510_HOME}/docker/.env absent -> lancez d'abord ./scripts/init-env.sh" >&2
 fi
