@@ -1,8 +1,8 @@
 ## BD510 – Démonstrations formateur (D1 à D5)
 
 > Cinq démonstrations de 10 à 15 min, intégrées aux créneaux de cours de l'horogramme.
->
 > Environnement : le même que celui des stagiaires (`source ~/BD510/scripts/bd510-env.sh`), plus la pile du dépôt **crystalloide/HDD** pour HBase (D4).
+> MongoDB a l'authentification activée : ouvrez toujours `mongosh` avec la fonction **`msh`** (utilisateur `bd510`, base `bd510`), jamais avec un simple `docker exec -it bd510-mongo mongosh`, qui se connecte sans compte et reçoit `Unauthorized`.
 
 | Démo | Moment | Diapositives v1.1 | Durée |
 |---|---|---|---|
@@ -17,12 +17,10 @@
 ## D1 – Comptage de mots en map/reduce (MongoDB et Python)
 
 ```bash
-cd ~/BD510
-docker exec -it bd510-mongo mongosh
+msh
 ```
 
 ```js
-// msh
 db.phrases.drop()
 db.phrases.insertMany([{ t: "chat chien" }, { t: "chien oiseau" }, { t: "chat chat" }])
 db.phrases.aggregate([
@@ -53,8 +51,11 @@ Message : `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pi
 
 ## D2 – Séries temporelles (collection time series MongoDB)
 
+```bash
+msh
+```
+
 ```js
-// msh
 db.temperatures.drop()
 db.createCollection("temperatures", {
   timeseries: { timeField: "ts", metaField: "capteur", granularity: "minutes" },
