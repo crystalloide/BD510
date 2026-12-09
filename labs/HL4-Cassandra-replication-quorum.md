@@ -48,16 +48,42 @@ cql
 ```
 
 ```cql
-CREATE KEYSPACE hl4 WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};
+CREATE KEYSPACE hl4_rf3 WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 3};
+```
+```cql
 CREATE KEYSPACE hl4_rf1 WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 1};
-CREATE TABLE hl4.soldes (compte text PRIMARY KEY, solde int);
+```
+
+```cql
 CREATE TABLE hl4_rf1.soldes (compte text PRIMARY KEY, solde int);
+```
+
+```cql
 INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('alice', 100);
 INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('bob', 50);
 INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('carole', 75);
 INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('david', 20);
 INSERT INTO hl4_rf1.soldes (compte, solde) VALUES ('emma', 90);
+```
+
+```cql
 SELECT compte, token(compte) FROM hl4_rf1.soldes;
+```
+
+```cql
+CREATE TABLE hl4_rf3.soldes (compte text PRIMARY KEY, solde int);
+```
+
+```cql
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('alice', 100);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('bob', 50);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('carole', 75);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('david', 20);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('emma', 90);
+```
+
+```cql
+SELECT compte, token(compte) FROM hl4_rf3.soldes;
 ```
 
 ```cql
@@ -76,11 +102,14 @@ nt status hl4 | grep UN
 for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf1 soldes $k)"; done
 ```
 ```bash
-nt getendpoints hl4 soldes alice
+nt getendpoints hl4_rf3 soldes alice
 ```
 
 Résultat attendu : avec `dc1: 3`, chaque nœud possède 100 % des données (`Owns (effective)`) et `alice` a 3 répliques ; avec `dc1: 1`, chaque compte est sur **un seul** nœud, réparti selon son jeton. **Repérez un compte hébergé sur `cass3`.**
 
+```bash
+nt getendpoints hl4_rf1 soldes alice
+```
 ---
 
 ## Partie C – Niveaux de cohérence (6 min)
