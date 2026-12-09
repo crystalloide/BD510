@@ -83,7 +83,13 @@ SELECT * FROM bd510.commandes_import WHERE commande_id = 66;
 
 Résultat attendu : `10000 rows imported from 1 files in ... seconds (0 skipped)`, puis `10000` (avec un avertissement : un `COUNT(*)` sans clé de partition lit tout le cluster). La liste des colonnes du `COPY` doit suivre **l'ordre du fichier CSV**.
 
-`COPY` convient jusqu'à quelques millions de lignes ; au-delà : **DSBulk**, ou génération des SSTables avec Spark (Cassandra Analytics). Quittez avec `exit`.
+`COPY` convient jusqu'à quelques millions de lignes ; au-delà : **DSBulk**, ou génération des SSTables avec Spark (Cassandra Analytics). 
+
+Quittez avec `exit` :
+
+```cql
+exit
+```
 
 ---
 
