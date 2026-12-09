@@ -39,9 +39,22 @@ Modèles chargés :
 
 ## Partie B – Redis (8 min)
 
+Pour R1 : 
+
 ```bash
 rcli HGETALL client:42
 ```
+
+Pour R2, pas de requête par contenu : il faut parcourir toutes les clés (notez le filtre sur le nom de clé, la liste `client:42:commandes` partage le préfixe).
+
+```bash
+for k in $(rcli --scan --pattern 'client:*' | grep -E '^client:[0-9]+$'); do
+  [ "$(rcli HGET "$k" ville)" = "Lyon" ] && echo "$k"
+done | sort -t: -k2 -n
+```
+
+Pour R3 : 
+
 ```bash
 rcli LRANGE client:42:commandes 0 -1
 ```
@@ -49,13 +62,6 @@ rcli LRANGE client:42:commandes 0 -1
 rcli HGETALL commande:66
 ```
 
-Pour R2, pas de requête par contenu : parcourez les clés (notez le filtre sur le nom de clé, la liste `client:42:commandes` partage le préfixe).
-
-```bash
-for k in $(rcli --scan --pattern 'client:*' | grep -E '^client:[0-9]+$'); do
-  [ "$(rcli HGET "$k" ville)" = "Lyon" ] && echo "$k"
-done | sort -t: -k2 -n
-```
 
 ---
 
