@@ -233,3 +233,8 @@ es GET '/demo/_search?q=ville:lyon&filter_path=hits.hits._source'
 Message : même intention, cinq syntaxes ; Redis ne retrouve que par la clé, MongoDB par tout champ, Cassandra par la clé de partition, Neo4j par motif, Elasticsearch par le texte.
 
 Nettoyage : `rcli DEL client:42`, `msh --eval 'db.demo.drop()'`, `cql -e 'DROP KEYSPACE demo;'`, `cyp 'MATCH (c:Demo) DELETE c'`, `es DELETE /demo`.
+
+Arrêt : 
+```bash
+lab stop
+```
