@@ -1,0 +1,301 @@
+commande_id,client_id,date,produit,categorie,quantite,prix_unitaire,montant,statut
+1,23,2026-02-06,Enceinte Bluetooth,Audio,2,59.90,119.80,validée
+2,29,2026-03-20,Bureau assis-debout,Mobilier,1,449.00,449.00,validée
+3,8,2026-09-17,Enceinte Bluetooth,Audio,4,59.90,239.60,livrée
+4,33,2026-02-15,Souris,Informatique,1,19.90,19.90,livrée
+5,24,2026-01-25,Câble USB-C,Accessoires,2,9.90,19.80,livrée
+6,21,2026-02-15,Micro USB,Audio,1,79.00,79.00,validée
+7,16,2026-06-17,Casque audio,Audio,4,89.00,356.00,livrée
+8,1,2026-01-17,Ordinateur portable,Informatique,1,899.00,899.00,livrée
+9,7,2026-04-23,Webcam,Informatique,4,69.00,276.00,validée
+10,29,2026-01-24,Ramette papier,Bureautique,1,6.90,6.90,livrée
+11,48,2026-06-11,Imprimante,Bureautique,1,149.00,149.00,validée
+12,47,2026-06-29,Ordinateur portable,Informatique,3,899.00,2697.00,validée
+13,48,2026-06-27,Chaise de bureau,Mobilier,1,189.00,189.00,livrée
+14,4,2026-07-23,Lampe de bureau,Bureautique,3,34.90,104.70,validée
+15,38,2026-09-26,Webcam,Informatique,1,69.00,69.00,validée
+16,7,2026-08-29,Clavier,Informatique,1,49.90,49.90,validée
+17,12,2026-08-18,Tapis de souris,Accessoires,2,12.50,25.00,validée
+18,29,2026-03-02,Chaise de bureau,Mobilier,4,189.00,756.00,annulée
+19,41,2026-06-16,Webcam,Informatique,1,69.00,69.00,validée
+20,47,2026-05-10,Casque audio,Audio,2,89.00,178.00,annulée
+21,3,2026-08-08,Lampe de bureau,Bureautique,1,34.90,34.90,livrée
+22,3,2026-07-29,Enceinte Bluetooth,Audio,4,59.90,239.60,validée
+23,36,2026-08-05,Clé USB 128 Go,Stockage,1,15.90,15.90,validée
+24,20,2026-05-28,Station d'accueil,Accessoires,1,129.00,129.00,validée
+25,47,2026-09-11,Câble USB-C,Accessoires,1,9.90,9.90,validée
+26,38,2026-09-02,Webcam,Informatique,4,69.00,276.00,livrée
+27,29,2026-09-22,Écran 27 pouces,Informatique,1,249.00,249.00,livrée
+28,4,2026-09-05,Imprimante,Bureautique,2,149.00,298.00,validée
+29,18,2026-02-23,Ordinateur portable,Informatique,1,899.00,899.00,annulée
+30,46,2026-10-27,Bureau assis-debout,Mobilier,2,449.00,898.00,validée
+31,28,2026-04-30,Câble USB-C,Accessoires,1,9.90,9.90,validée
+32,44,2026-03-04,Écran 27 pouces,Informatique,2,249.00,498.00,validée
+33,21,2026-04-23,Micro USB,Audio,2,79.00,158.00,validée
+34,48,2026-09-06,Clavier,Informatique,1,49.90,49.90,livrée
+35,5,2026-03-05,Souris,Informatique,3,19.90,59.70,livrée
+36,7,2026-08-03,Station d'accueil,Accessoires,4,129.00,516.00,validée
+37,35,2026-05-14,Imprimante,Bureautique,2,149.00,298.00,validée
+38,20,2026-09-27,Clavier,Informatique,1,49.90,49.90,livrée
+39,40,2026-02-01,Micro USB,Audio,1,79.00,79.00,validée
+40,35,2026-06-04,Disque SSD 1 To,Stockage,1,89.90,89.90,validée
+41,48,2026-03-14,Ramette papier,Bureautique,2,6.90,13.80,validée
+42,16,2026-10-13,Disque SSD 1 To,Stockage,1,89.90,89.90,validée
+43,14,2026-02-08,Ordinateur portable,Informatique,1,899.00,899.00,validée
+44,20,2026-07-13,Câble USB-C,Accessoires,2,9.90,19.80,validée
+45,11,2026-04-18,Ordinateur portable,Informatique,1,899.00,899.00,annulée
+46,15,2026-03-13,Disque SSD 1 To,Stockage,3,89.90,269.70,livrée
+47,10,2026-04-22,Écran 27 pouces,Informatique,3,249.00,747.00,validée
+48,30,2026-03-19,Station d'accueil,Accessoires,1,129.00,129.00,validée
+49,10,2026-06-03,Écran 27 pouces,Informatique,3,249.00,747.00,livrée
+50,9,2026-01-28,Tablette,Informatique,1,399.00,399.00,annulée
+51,13,2026-07-20,Ramette papier,Bureautique,2,6.90,13.80,livrée
+52,37,2026-05-01,Ordinateur portable,Informatique,1,899.00,899.00,validée
+53,18,2026-03-05,Ordinateur portable,Informatique,1,899.00,899.00,annulée
+54,43,2026-10-21,Disque SSD 1 To,Stockage,4,89.90,359.60,validée
+55,26,2026-07-15,Lampe de bureau,Bureautique,1,34.90,34.90,validée
+56,2,2026-08-07,Lampe de bureau,Bureautique,2,34.90,69.80,livrée
+57,25,2026-03-09,Micro USB,Audio,2,79.00,158.00,validée
+58,23,2026-09-21,Bureau assis-debout,Mobilier,2,449.00,898.00,validée
+59,39,2026-06-20,Multiprise,Accessoires,2,19.90,39.80,validée
+60,13,2026-03-21,Chaise de bureau,Mobilier,1,189.00,189.00,annulée
+61,27,2026-06-19,Station d'accueil,Accessoires,4,129.00,516.00,validée
+62,47,2026-07-11,Souris,Informatique,1,19.90,19.90,validée
+63,43,2026-10-28,Tablette,Informatique,1,399.00,399.00,validée
+64,49,2026-03-05,Webcam,Informatique,1,69.00,69.00,validée
+65,19,2026-01-28,Chaise de bureau,Mobilier,2,189.00,378.00,livrée
+66,42,2026-08-30,Lampe de bureau,Bureautique,1,34.90,34.90,livrée
+67,47,2026-06-28,Micro USB,Audio,2,79.00,158.00,livrée
+68,15,2026-08-16,Souris,Informatique,1,19.90,19.90,livrée
+69,42,2026-01-29,Clavier,Informatique,1,49.90,49.90,validée
+70,42,2026-01-01,Écran 27 pouces,Informatique,3,249.00,747.00,validée
+71,9,2026-08-22,Souris,Informatique,1,19.90,19.90,livrée
+72,15,2026-07-13,Clavier,Informatique,1,49.90,49.90,validée
+73,45,2026-09-05,Souris,Informatique,3,19.90,59.70,livrée
+74,29,2026-06-15,Chaise de bureau,Mobilier,4,189.00,756.00,livrée
+75,9,2026-05-16,Clavier,Informatique,1,49.90,49.90,validée
+76,17,2026-09-29,Tablette,Informatique,1,399.00,399.00,validée
+77,31,2026-08-19,Clé USB 128 Go,Stockage,1,15.90,15.90,validée
+78,29,2026-06-19,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+79,43,2026-06-24,Micro USB,Audio,1,79.00,79.00,validée
+80,43,2026-04-14,Souris,Informatique,1,19.90,19.90,validée
+81,45,2026-02-18,Disque SSD 1 To,Stockage,4,89.90,359.60,validée
+82,2,2026-06-10,Clé USB 128 Go,Stockage,5,15.90,79.50,validée
+83,46,2026-06-13,Ramette papier,Bureautique,3,6.90,20.70,validée
+84,18,2026-01-15,Ordinateur portable,Informatique,1,899.00,899.00,livrée
+85,16,2026-09-22,Casque audio,Audio,1,89.00,89.00,annulée
+86,8,2026-04-11,Ordinateur portable,Informatique,2,899.00,1798.00,validée
+87,35,2026-01-06,Tablette,Informatique,1,399.00,399.00,validée
+88,25,2026-03-08,Micro USB,Audio,1,79.00,79.00,validée
+89,40,2026-01-23,Ramette papier,Bureautique,1,6.90,6.90,livrée
+90,44,2026-11-22,Station d'accueil,Accessoires,1,129.00,129.00,validée
+91,27,2026-05-15,Clé USB 128 Go,Stockage,1,15.90,15.90,validée
+92,27,2026-01-29,Station d'accueil,Accessoires,3,129.00,387.00,validée
+93,1,2026-02-04,Webcam,Informatique,3,69.00,207.00,validée
+94,15,2026-06-29,Ordinateur portable,Informatique,2,899.00,1798.00,validée
+95,37,2026-08-05,Lampe de bureau,Bureautique,1,34.90,34.90,validée
+96,11,2026-03-27,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+97,9,2026-07-13,Chaise de bureau,Mobilier,2,189.00,378.00,validée
+98,31,2026-02-03,Disque SSD 1 To,Stockage,1,89.90,89.90,validée
+99,33,2026-10-08,Station d'accueil,Accessoires,2,129.00,258.00,annulée
+100,4,2026-09-24,Webcam,Informatique,1,69.00,69.00,livrée
+101,41,2026-05-03,Clé USB 128 Go,Stockage,2,15.90,31.80,livrée
+102,28,2026-09-26,Chaise de bureau,Mobilier,5,189.00,945.00,livrée
+103,26,2026-11-10,Lampe de bureau,Bureautique,2,34.90,69.80,validée
+104,15,2026-08-25,Tablette,Informatique,1,399.00,399.00,validée
+105,37,2026-04-18,Bureau assis-debout,Mobilier,1,449.00,449.00,validée
+106,41,2026-10-07,Tapis de souris,Accessoires,2,12.50,25.00,validée
+107,36,2026-08-25,Ramette papier,Bureautique,1,6.90,6.90,validée
+108,11,2026-02-23,Disque SSD 1 To,Stockage,1,89.90,89.90,validée
+109,17,2026-09-15,Webcam,Informatique,2,69.00,138.00,livrée
+110,15,2026-11-14,Casque audio,Audio,1,89.00,89.00,validée
+111,14,2026-11-19,Disque SSD 1 To,Stockage,1,89.90,89.90,livrée
+112,30,2026-03-25,Casque audio,Audio,4,89.00,356.00,validée
+113,16,2026-01-25,Câble USB-C,Accessoires,3,9.90,29.70,livrée
+114,18,2026-02-20,Câble USB-C,Accessoires,1,9.90,9.90,validée
+115,48,2026-10-06,Tablette,Informatique,1,399.00,399.00,livrée
+116,5,2026-06-03,Câble USB-C,Accessoires,1,9.90,9.90,validée
+117,4,2026-03-06,Enceinte Bluetooth,Audio,1,59.90,59.90,validée
+118,42,2026-11-16,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+119,39,2026-02-16,Disque SSD 1 To,Stockage,2,89.90,179.80,validée
+120,1,2026-02-16,Clé USB 128 Go,Stockage,1,15.90,15.90,livrée
+121,35,2026-11-23,Tablette,Informatique,1,399.00,399.00,validée
+122,46,2026-04-17,Lampe de bureau,Bureautique,3,34.90,104.70,annulée
+123,9,2026-08-25,Tablette,Informatique,2,399.00,798.00,validée
+124,36,2026-05-19,Chaise de bureau,Mobilier,1,189.00,189.00,validée
+125,40,2026-04-03,Chaise de bureau,Mobilier,2,189.00,378.00,validée
+126,40,2026-05-26,Clavier,Informatique,1,49.90,49.90,livrée
+127,49,2026-05-28,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+128,34,2026-09-19,Ordinateur portable,Informatique,1,899.00,899.00,validée
+129,15,2026-03-20,Station d'accueil,Accessoires,2,129.00,258.00,validée
+130,32,2026-06-27,Clé USB 128 Go,Stockage,3,15.90,47.70,livrée
+131,31,2026-11-02,Casque audio,Audio,1,89.00,89.00,validée
+132,9,2026-03-22,Multiprise,Accessoires,2,19.90,39.80,validée
+133,17,2026-01-25,Tablette,Informatique,2,399.00,798.00,validée
+134,15,2026-02-28,Clé USB 128 Go,Stockage,1,15.90,15.90,validée
+135,2,2026-09-24,Tablette,Informatique,1,399.00,399.00,validée
+136,22,2026-05-23,Écran 27 pouces,Informatique,3,249.00,747.00,validée
+137,28,2026-03-02,Ordinateur portable,Informatique,1,899.00,899.00,validée
+138,39,2026-03-10,Câble USB-C,Accessoires,1,9.90,9.90,annulée
+139,12,2026-01-14,Écran 27 pouces,Informatique,5,249.00,1245.00,livrée
+140,16,2026-05-14,Clavier,Informatique,1,49.90,49.90,validée
+141,39,2026-09-22,Clé USB 128 Go,Stockage,1,15.90,15.90,livrée
+142,6,2026-10-03,Station d'accueil,Accessoires,1,129.00,129.00,annulée
+143,5,2026-11-02,Lampe de bureau,Bureautique,5,34.90,174.50,validée
+144,45,2026-05-06,Station d'accueil,Accessoires,1,129.00,129.00,validée
+145,22,2026-07-03,Clavier,Informatique,1,49.90,49.90,livrée
+146,46,2026-10-15,Câble USB-C,Accessoires,3,9.90,29.70,validée
+147,40,2026-08-02,Ramette papier,Bureautique,1,6.90,6.90,livrée
+148,26,2026-09-15,Tablette,Informatique,1,399.00,399.00,validée
+149,5,2026-10-21,Casque audio,Audio,1,89.00,89.00,livrée
+150,23,2026-08-11,Multiprise,Accessoires,1,19.90,19.90,validée
+151,3,2026-03-18,Enceinte Bluetooth,Audio,1,59.90,59.90,validée
+152,24,2026-01-21,Multiprise,Accessoires,1,19.90,19.90,annulée
+153,32,2026-02-20,Tablette,Informatique,1,399.00,399.00,livrée
+154,6,2026-09-09,Bureau assis-debout,Mobilier,2,449.00,898.00,validée
+155,35,2026-07-27,Enceinte Bluetooth,Audio,3,59.90,179.70,livrée
+156,23,2026-09-11,Câble USB-C,Accessoires,1,9.90,9.90,validée
+157,41,2026-11-02,Imprimante,Bureautique,1,149.00,149.00,livrée
+158,36,2026-06-23,Tapis de souris,Accessoires,5,12.50,62.50,validée
+159,34,2026-06-27,Imprimante,Bureautique,1,149.00,149.00,livrée
+160,31,2026-04-21,Station d'accueil,Accessoires,1,129.00,129.00,livrée
+161,34,2026-05-14,Ordinateur portable,Informatique,1,899.00,899.00,validée
+162,6,2026-04-04,Webcam,Informatique,1,69.00,69.00,validée
+163,19,2026-05-10,Ordinateur portable,Informatique,2,899.00,1798.00,validée
+164,28,2026-11-09,Micro USB,Audio,2,79.00,158.00,livrée
+165,38,2026-10-15,Chaise de bureau,Mobilier,2,189.00,378.00,validée
+166,28,2026-05-04,Câble USB-C,Accessoires,2,9.90,19.80,validée
+167,6,2026-04-06,Ordinateur portable,Informatique,1,899.00,899.00,livrée
+168,21,2026-06-29,Tapis de souris,Accessoires,1,12.50,12.50,validée
+169,19,2026-08-12,Enceinte Bluetooth,Audio,3,59.90,179.70,livrée
+170,12,2026-05-03,Clavier,Informatique,1,49.90,49.90,livrée
+171,17,2026-09-26,Disque SSD 1 To,Stockage,1,89.90,89.90,livrée
+172,41,2026-02-19,Lampe de bureau,Bureautique,2,34.90,69.80,validée
+173,47,2026-04-07,Clé USB 128 Go,Stockage,3,15.90,47.70,validée
+174,4,2026-09-09,Disque SSD 1 To,Stockage,2,89.90,179.80,validée
+175,25,2026-01-21,Tapis de souris,Accessoires,1,12.50,12.50,annulée
+176,25,2026-11-13,Ramette papier,Bureautique,3,6.90,20.70,validée
+177,31,2026-04-25,Tapis de souris,Accessoires,2,12.50,25.00,livrée
+178,28,2026-05-18,Écran 27 pouces,Informatique,3,249.00,747.00,validée
+179,32,2026-02-22,Station d'accueil,Accessoires,4,129.00,516.00,livrée
+180,5,2026-09-09,Chaise de bureau,Mobilier,2,189.00,378.00,livrée
+181,38,2026-03-10,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+182,38,2026-07-19,Souris,Informatique,3,19.90,59.70,validée
+183,47,2026-08-10,Imprimante,Bureautique,2,149.00,298.00,validée
+184,49,2026-09-22,Bureau assis-debout,Mobilier,2,449.00,898.00,validée
+185,32,2026-03-19,Imprimante,Bureautique,1,149.00,149.00,annulée
+186,19,2026-08-27,Webcam,Informatique,1,69.00,69.00,livrée
+187,44,2026-05-15,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+188,3,2026-06-16,Ordinateur portable,Informatique,1,899.00,899.00,validée
+189,40,2026-06-14,Multiprise,Accessoires,1,19.90,19.90,validée
+190,26,2026-11-12,Station d'accueil,Accessoires,1,129.00,129.00,validée
+191,46,2026-01-21,Webcam,Informatique,2,69.00,138.00,validée
+192,35,2026-03-15,Micro USB,Audio,2,79.00,158.00,annulée
+193,1,2026-09-04,Tapis de souris,Accessoires,2,12.50,25.00,livrée
+194,29,2026-09-16,Clé USB 128 Go,Stockage,2,15.90,31.80,livrée
+195,12,2026-07-24,Micro USB,Audio,2,79.00,158.00,livrée
+196,50,2026-06-19,Webcam,Informatique,1,69.00,69.00,livrée
+197,32,2026-07-06,Ramette papier,Bureautique,4,6.90,27.60,validée
+198,7,2026-05-30,Chaise de bureau,Mobilier,1,189.00,189.00,validée
+199,29,2026-05-03,Clé USB 128 Go,Stockage,1,15.90,15.90,validée
+200,13,2026-01-20,Station d'accueil,Accessoires,1,129.00,129.00,validée
+201,20,2026-10-03,Ramette papier,Bureautique,1,6.90,6.90,validée
+202,21,2026-03-07,Micro USB,Audio,2,79.00,158.00,validée
+203,24,2026-02-22,Webcam,Informatique,2,69.00,138.00,validée
+204,39,2026-05-06,Écran 27 pouces,Informatique,2,249.00,498.00,livrée
+205,2,2026-01-07,Station d'accueil,Accessoires,1,129.00,129.00,validée
+206,41,2026-08-28,Station d'accueil,Accessoires,1,129.00,129.00,livrée
+207,21,2026-06-25,Clavier,Informatique,2,49.90,99.80,validée
+208,7,2026-04-28,Tablette,Informatique,5,399.00,1995.00,validée
+209,28,2026-05-02,Ramette papier,Bureautique,1,6.90,6.90,validée
+210,17,2026-02-26,Tablette,Informatique,3,399.00,1197.00,livrée
+211,30,2026-03-26,Webcam,Informatique,1,69.00,69.00,validée
+212,47,2026-03-03,Clavier,Informatique,1,49.90,49.90,validée
+213,27,2026-10-23,Souris,Informatique,2,19.90,39.80,validée
+214,40,2026-05-19,Chaise de bureau,Mobilier,1,189.00,189.00,livrée
+215,32,2026-06-13,Écran 27 pouces,Informatique,2,249.00,498.00,livrée
+216,24,2026-11-13,Bureau assis-debout,Mobilier,4,449.00,1796.00,livrée
+217,35,2026-10-29,Écran 27 pouces,Informatique,1,249.00,249.00,livrée
+218,6,2026-04-27,Casque audio,Audio,2,89.00,178.00,validée
+219,11,2026-11-06,Ordinateur portable,Informatique,1,899.00,899.00,validée
+220,48,2026-10-15,Webcam,Informatique,4,69.00,276.00,livrée
+221,36,2026-08-27,Lampe de bureau,Bureautique,2,34.90,69.80,validée
+222,29,2026-03-18,Multiprise,Accessoires,4,19.90,79.60,livrée
+223,9,2026-10-02,Multiprise,Accessoires,3,19.90,59.70,livrée
+224,5,2026-05-12,Imprimante,Bureautique,1,149.00,149.00,validée
+225,47,2026-11-25,Bureau assis-debout,Mobilier,1,449.00,449.00,validée
+226,21,2026-07-27,Station d'accueil,Accessoires,2,129.00,258.00,validée
+227,16,2026-10-08,Disque SSD 1 To,Stockage,2,89.90,179.80,livrée
+228,10,2026-06-27,Imprimante,Bureautique,1,149.00,149.00,validée
+229,19,2026-05-22,Lampe de bureau,Bureautique,1,34.90,34.90,validée
+230,24,2026-04-05,Micro USB,Audio,2,79.00,158.00,livrée
+231,7,2026-05-30,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+232,5,2026-02-03,Station d'accueil,Accessoires,1,129.00,129.00,livrée
+233,28,2026-08-29,Disque SSD 1 To,Stockage,1,89.90,89.90,validée
+234,40,2026-11-14,Disque SSD 1 To,Stockage,5,89.90,449.50,validée
+235,6,2026-04-18,Webcam,Informatique,1,69.00,69.00,validée
+236,46,2026-01-20,Câble USB-C,Accessoires,1,9.90,9.90,validée
+237,12,2026-06-06,Multiprise,Accessoires,1,19.90,19.90,validée
+238,35,2026-07-20,Tablette,Informatique,1,399.00,399.00,annulée
+239,28,2026-01-25,Multiprise,Accessoires,3,19.90,59.70,validée
+240,18,2026-03-10,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+241,26,2026-01-23,Enceinte Bluetooth,Audio,1,59.90,59.90,livrée
+242,11,2026-08-14,Clavier,Informatique,4,49.90,199.60,livrée
+243,38,2026-08-11,Webcam,Informatique,2,69.00,138.00,livrée
+244,32,2026-06-19,Station d'accueil,Accessoires,1,129.00,129.00,validée
+245,5,2026-05-11,Multiprise,Accessoires,1,19.90,19.90,validée
+246,11,2026-09-28,Tablette,Informatique,1,399.00,399.00,livrée
+247,40,2026-09-08,Chaise de bureau,Mobilier,1,189.00,189.00,validée
+248,39,2026-05-02,Multiprise,Accessoires,1,19.90,19.90,validée
+249,47,2026-08-07,Imprimante,Bureautique,1,149.00,149.00,validée
+250,22,2026-06-21,Câble USB-C,Accessoires,2,9.90,19.80,validée
+251,12,2026-08-08,Imprimante,Bureautique,1,149.00,149.00,validée
+252,21,2026-05-25,Écran 27 pouces,Informatique,1,249.00,249.00,livrée
+253,11,2026-09-25,Webcam,Informatique,1,69.00,69.00,validée
+254,34,2026-09-19,Chaise de bureau,Mobilier,2,189.00,378.00,validée
+255,27,2026-02-14,Clé USB 128 Go,Stockage,2,15.90,31.80,validée
+256,5,2026-01-24,Imprimante,Bureautique,4,149.00,596.00,livrée
+257,3,2026-06-24,Câble USB-C,Accessoires,4,9.90,39.60,livrée
+258,29,2026-10-01,Webcam,Informatique,3,69.00,207.00,validée
+259,26,2026-04-03,Webcam,Informatique,2,69.00,138.00,livrée
+260,32,2026-03-18,Clé USB 128 Go,Stockage,2,15.90,31.80,validée
+261,12,2026-03-10,Câble USB-C,Accessoires,1,9.90,9.90,validée
+262,13,2026-03-21,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+263,7,2026-08-14,Lampe de bureau,Bureautique,2,34.90,69.80,validée
+264,28,2026-07-26,Micro USB,Audio,1,79.00,79.00,annulée
+265,12,2026-04-15,Ramette papier,Bureautique,1,6.90,6.90,validée
+266,45,2026-05-21,Souris,Informatique,1,19.90,19.90,validée
+267,2,2026-02-09,Écran 27 pouces,Informatique,1,249.00,249.00,validée
+268,40,2026-11-05,Clé USB 128 Go,Stockage,3,15.90,47.70,annulée
+269,21,2026-09-27,Tablette,Informatique,1,399.00,399.00,annulée
+270,46,2026-03-20,Souris,Informatique,1,19.90,19.90,validée
+271,11,2026-04-24,Clé USB 128 Go,Stockage,5,15.90,79.50,validée
+272,31,2026-05-06,Clavier,Informatique,1,49.90,49.90,validée
+273,20,2026-07-06,Enceinte Bluetooth,Audio,1,59.90,59.90,validée
+274,30,2026-03-12,Câble USB-C,Accessoires,2,9.90,19.80,annulée
+275,15,2026-11-24,Écran 27 pouces,Informatique,2,249.00,498.00,validée
+276,33,2026-10-17,Souris,Informatique,1,19.90,19.90,livrée
+277,42,2026-03-14,Lampe de bureau,Bureautique,1,34.90,34.90,validée
+278,39,2026-09-21,Ordinateur portable,Informatique,2,899.00,1798.00,validée
+279,27,2026-08-14,Chaise de bureau,Mobilier,2,189.00,378.00,livrée
+280,8,2026-03-25,Lampe de bureau,Bureautique,1,34.90,34.90,livrée
+281,29,2026-09-07,Souris,Informatique,5,19.90,99.50,validée
+282,8,2026-08-29,Câble USB-C,Accessoires,2,9.90,19.80,validée
+283,9,2026-01-08,Disque SSD 1 To,Stockage,3,89.90,269.70,livrée
+284,28,2026-08-17,Disque SSD 1 To,Stockage,2,89.90,179.80,validée
+285,49,2026-04-14,Station d'accueil,Accessoires,1,129.00,129.00,validée
+286,50,2026-04-11,Tablette,Informatique,2,399.00,798.00,livrée
+287,20,2026-07-10,Clavier,Informatique,1,49.90,49.90,livrée
+288,6,2026-07-25,Enceinte Bluetooth,Audio,4,59.90,239.60,validée
+289,32,2026-03-21,Câble USB-C,Accessoires,1,9.90,9.90,validée
+290,21,2026-05-04,Souris,Informatique,1,19.90,19.90,livrée
+291,17,2026-04-24,Chaise de bureau,Mobilier,1,189.00,189.00,validée
+292,23,2026-05-12,Souris,Informatique,1,19.90,19.90,validée
+293,28,2026-10-20,Ordinateur portable,Informatique,2,899.00,1798.00,livrée
+294,15,2026-05-15,Ramette papier,Bureautique,1,6.90,6.90,livrée
+295,26,2026-08-28,Micro USB,Audio,1,79.00,79.00,validée
+296,18,2026-01-11,Station d'accueil,Accessoires,1,129.00,129.00,validée
+297,30,2026-03-27,Ordinateur portable,Informatique,1,899.00,899.00,annulée
+298,35,2026-04-27,Tapis de souris,Accessoires,1,12.50,12.50,livrée
+299,16,2026-10-09,Ordinateur portable,Informatique,2,899.00,1798.00,validée
+300,1,2026-06-24,Ordinateur portable,Informatique,1,899.00,899.00,livrée

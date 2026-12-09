@@ -1,0 +1,299 @@
+# =============================================================================
+# BD510 - Les fondamentaux du NoSQL : environnement des hand-labs
+#   Moteurs : PostgreSQL (reference relationnelle), Redis, MongoDB, Cassandra,
+#             Neo4j, Elasticsearch - un conteneur par moteur
+#   Profils Compose (variable COMPOSE_PROFILES du fichier .env) :
+#     (aucun)     postgres, redis, mongo, cass1            -> HL1, HL2, HL3
+#     cassandra3  + cass2, cass3 (anneau de 3 noeuds)      -> HL4 (jour 1)
+#     j2          + neo4j, elasticsearch                   -> HL7a/b, HL8, HL9 (jour 2)
+#     rs          + replica set MongoDB de 3 membres       -> HL5 (optionnel), demo D3
+#   Tous les ports sont publies sur ${BIND_IP} (127.0.0.1 par defaut) :
+#   une base de donnees n'est jamais exposee sur le reseau sans raison.
+#   Toutes les valeurs variables sont dans le fichier .env (scripts/init-env.sh).
+# =============================================================================
+name: bd510
+
+x-cassandra: &cassandra
+  image: cassandra:${CASSANDRA_VERSION}
+  restart: unless-stopped
+  mem_limit: ${CASSANDRA_MEM_LIMIT}
+  environment:
+    CASSANDRA_CLUSTER_NAME: bd510
+    CASSANDRA_SEEDS: cass1
+    CASSANDRA_DC: dc1
+    CASSANDRA_RACK: rack1
+    CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+    CASSANDRA_NUM_TOKENS: "16"
+    MAX_HEAP_SIZE: ${CASSANDRA_HEAP}
+    HEAP_NEWSIZE: 128M
+  ulimits:
+    memlock:
+      soft: -1
+      hard: -1
+    nofile:
+      soft: 100000
+      hard: 100000
+  networks:
+    - bd510
+  healthcheck:
+    test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' > /dev/null 2>&1"]
+    interval: 15s
+    timeout: 15s
+    retries: 40
+    start_period: 60s
+
+x-mongo-rs: &mongo-rs
+  image: mongo:${MONGO_VERSION}
+  restart: unless-stopped
+  profiles: ["rs"]
+  mem_limit: 512m
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+  networks:
+    - bd510
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL : reference relationnelle (HL1 - transactions ACID et MVCC)
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:${POSTGRES_VERSION}
+    container_name: bd510-postgres
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      POSTGRES_USER: bd510
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: bd510
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${BIND_IP}:5432:5432"
+    networks:
+      - bd510
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bd510 -d bd510"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # ---------------------------------------------------------------------------
+  # Redis : cle-valeur en memoire (HL2, HL7a)
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:${REDIS_VERSION}
+    container_name: bd510-redis
+    restart: unless-stopped
+    mem_limit: 384m
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD}
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+      - --appendonly
+      - "yes"
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}   # redis-cli s'authentifie sans afficher le mot de passe
+    volumes:
+      - redisdata:/data
+    ports:
+      - "${BIND_IP}:6379:6379"
+    networks:
+      - bd510
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # ---------------------------------------------------------------------------
+  # MongoDB : documents (HL3, HL7a, HL9, demos D1 et D2)
+  # ---------------------------------------------------------------------------
+  mongo:
+    image: mongo:${MONGO_VERSION}
+    container_name: bd510-mongo
+    restart: unless-stopped
+    mem_limit: 768m
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: bd510
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: bd510
+    volumes:
+      - mongodata:/data/db
+      - ../data:/data/import:ro
+    ports:
+      - "${BIND_IP}:27017:27017"
+    networks:
+      - bd510
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping: 1}).ok' | grep -q 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  # ---------------------------------------------------------------------------
+  # Cassandra : anneau sans maitre (HL4 avec 3 noeuds ; HL7a, HL8, HL9)
+  # Les noeuds rejoignent l'anneau un par un (depends_on ... service_healthy).
+  # ---------------------------------------------------------------------------
+  cass1:
+    <<: *cassandra
+    container_name: bd510-cass1
+    hostname: cass1
+    volumes:
+      - cass1data:/var/lib/cassandra
+      - ../data:/data/import:ro
+    ports:
+      - "${BIND_IP}:9042:9042"
+
+  cass2:
+    <<: *cassandra
+    container_name: bd510-cass2
+    hostname: cass2
+    profiles: ["cassandra3"]
+    depends_on:
+      cass1:
+        condition: service_healthy
+    volumes:
+      - cass2data:/var/lib/cassandra
+
+  cass3:
+    <<: *cassandra
+    container_name: bd510-cass3
+    hostname: cass3
+    profiles: ["cassandra3"]
+    depends_on:
+      cass2:
+        condition: service_healthy
+    volumes:
+      - cass3data:/var/lib/cassandra
+
+  # ---------------------------------------------------------------------------
+  # Neo4j : graphe de proprietes (HL7b, HL9 bonus)
+  # ---------------------------------------------------------------------------
+  neo4j:
+    image: neo4j:${NEO4J_VERSION}
+    container_name: bd510-neo4j
+    restart: unless-stopped
+    profiles: ["j2"]
+    mem_limit: 1g
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+      NEO4J_server_directories_import: /import
+    volumes:
+      - neo4jdata:/data
+      - ../data:/import:ro
+    ports:
+      - "${BIND_IP}:7474:7474"
+      - "${BIND_IP}:7687:7687"
+    networks:
+      - bd510
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+  # ---------------------------------------------------------------------------
+  # Elasticsearch : moteur de recherche, noeud unique securise (HL7b, HL9)
+  # Atelier : authentification activee, HTTP sans TLS, ecoute sur 127.0.0.1.
+  # En production : TLS obligatoire et 3 noeuds au minimum (voir BD516).
+  # ---------------------------------------------------------------------------
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ES_VERSION}
+    container_name: bd510-elasticsearch
+    restart: unless-stopped
+    profiles: ["j2"]
+    mem_limit: ${ES_MEM_LIMIT}
+    environment:
+      discovery.type: single-node
+      cluster.name: bd510
+      node.name: es01
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      bootstrap.memory_lock: "true"
+      ES_JAVA_OPTS: -Xms${ES_HEAP} -Xmx${ES_HEAP}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65535
+        hard: 65535
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "${BIND_IP}:9200:9200"
+    networks:
+      - bd510
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u \"elastic:$${ELASTIC_PASSWORD}\" http://localhost:9200/_cluster/health | grep -Eq '\"status\":\"(green|yellow)\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 60
+      start_period: 30s
+
+  # ---------------------------------------------------------------------------
+  # Replica set MongoDB de 3 membres (profil rs : HL5 optionnel, demo D3)
+  # Sans authentification : reseau interne, aucun port publie.
+  # ---------------------------------------------------------------------------
+  mongo-rs1:
+    <<: *mongo-rs
+    container_name: bd510-mongo-rs1
+    hostname: mongo-rs1
+    volumes:
+      - mongors1:/data/db
+  mongo-rs2:
+    <<: *mongo-rs
+    container_name: bd510-mongo-rs2
+    hostname: mongo-rs2
+    volumes:
+      - mongors2:/data/db
+  mongo-rs3:
+    <<: *mongo-rs
+    container_name: bd510-mongo-rs3
+    hostname: mongo-rs3
+    volumes:
+      - mongors3:/data/db
+  mongo-rs-init:
+    image: mongo:${MONGO_VERSION}
+    container_name: bd510-mongo-rs-init
+    profiles: ["rs"]
+    restart: "no"
+    depends_on:
+      - mongo-rs1
+      - mongo-rs2
+      - mongo-rs3
+    networks:
+      - bd510
+    volumes:
+      - ./mongo-rs/init-rs.js:/init-rs.js:ro
+    command: ["mongosh", "--quiet", "--host", "mongo-rs1", "/init-rs.js"]
+
+networks:
+  bd510:
+    name: bd510
+
+volumes:
+  pgdata:
+  redisdata:
+  mongodata:
+  cass1data:
+  cass2data:
+  cass3data:
+  neo4jdata:
+  esdata:
+  mongors1:
+  mongors2:
+  mongors3:

@@ -1,0 +1,10 @@
+BD510 - resultats attendus (generes par data/generators/gen_dataset.py, graine 510)
+clients.csv           : 50 clients ; villes : {'Bordeaux': 6, 'Nantes': 5, 'Toulouse': 4, 'Paris': 14, 'Rennes': 3, 'Lille': 6, 'Lyon': 11, 'Nice': 1}
+clients de Lyon       : 11 -> [11, 13, 16, 17, 21, 27, 33, 36, 38, 42, 43]
+client 42             : Marie Durand, Lyon
+commandes.csv         : 10000 commandes ; statuts : {'validée': 6039, 'livrée': 3230, 'annulée': 731}
+commandes_hl7.csv     : 300 commandes ; commandes du client 42 : 5 -> [66, 69, 70, 118, 277]
+HL3 Lille, total > 290 (50 000 documents generes dans mongosh) : 249
+mesures.csv           : 10000 mesures
+HL8 capteur-03, 7/12, 10h-11h : 42 mesures
+HL8 valeur > 30       : 20 mesures (alertes.csv) ; par jour : {'2026-12-07': 20}
