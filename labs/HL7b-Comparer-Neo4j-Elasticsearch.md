@@ -75,7 +75,14 @@ ORDER BY clients DESC, produit LIMIT 5;
 
 Résultat attendu : cinq produits recommandés au client 42, et un plan dont chaque étape suit des relations (`Expand`), **sans jointure** ni index. Quittez avec `:exit`.
 
+On sort : 
+
+```cypher
+:exit
+```
+
 > Interface graphique : <http://localhost:7474> dans le navigateur de la VM (utilisateur `neo4j`, mot de passe donné par `bd510_passwords`). Lancez `MATCH p=(:Client {id: 42})-[*1..2]->() RETURN p` pour voir le voisinage du client.
+
 
 ---
 
