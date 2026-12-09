@@ -54,7 +54,9 @@ print({mot: reduce(lambda a, b: a + b, uns) for mot, uns in groupes.items()})   
 EOF
 ```
 
-Message : `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pipeline d'agrégation ; Spark généralise le même principe en mémoire.
+> Message : 
+> `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pipeline d'agrégation
+> Spark généralise le même principe en mémoire.
 
 ---
 
