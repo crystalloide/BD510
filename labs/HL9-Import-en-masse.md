@@ -130,7 +130,13 @@ Résultat attendu : `{"errors":false,"took":...}`, `"count":10000`, `date` déte
 | Cassandra | `cqlsh COPY` | | |
 | Elasticsearch | `_bulk` | | |
 
-**Pour aller plus loin – Neo4j** (`cyp`), après `lab ajoute neo4j` (démarre Neo4j sans arrêter les autres moteurs, +1 Go) :
+**Pour aller plus loin – Neo4j** (`cyp`), 
+
+On  démarre Neo4j sans arrêter les autres moteurs (+1 Go) :
+
+```bash
+lab ajoute neo4j
+```
 
 ```cypher
 LOAD CSV WITH HEADERS FROM 'file:///commandes.csv' AS l
