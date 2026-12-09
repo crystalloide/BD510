@@ -153,6 +153,9 @@ Ouvrez le script (`cat ~/BD510/scripts/hl3_requete.py`) : le filtre Python est *
 ## Partie E – Référencer plutôt qu'imbriquer (3 min)
 
 Dans `mongosh` :
+```bash
+msh
+```
 
 ```js
 db.clients.insertMany([{ _id: 42, nom: "Durand", ville: "Lyon" }, { _id: 7, nom: "Martin", ville: "Paris" }])
