@@ -246,7 +246,23 @@ exit
 
 Revenons maintenant sur notre insertion tout à l'heure qui avait réussie malgré l'absence d'un noeud ( 2 replicas ont confirmé l'écriture sur les 3 normalement attendus pour RF=3) : 
 
-Le noeud coordinateur a gardé un **indice** (*hint*) pour le noeud absent `cass3` :
+L'écriture en `QUORUM` a réussi avec 2 accusés de réception sur 3. 
+
+Le coordinateur `cass1` a gardé pour `cass3` un **indice** (*hint*) : la mutation de `bob`, à rejouer au retour du nœud. 
+
+Les indices sont regroupés en mémoire, puis écrits toutes les 10 secondes dans un fichier par nœud destinataire. 
+
+Dans un terminal **bash** :
+
+```bash
+sleep 10; docker exec bd510-cass1 ls -l /var/lib/cassandra/hints
+nt status | grep DN
+```
+
+Résultat attendu : un fichier `<Host ID>-<horodatage>-<version>.hints`, dont le préfixe est le *Host ID* de `cass3`, avant-dernière colonne de sa ligne `DN`.
+
+> **Pourquoi ne pas utiliser la commande `nt listpendinghints` ?** Cette commande ne liste que les fichiers d'indices **prêts à être envoyés**. Tant que `cass3` est absent, le fichier reste ouvert en écriture et la commande répond `This node does not have any pending hints`. Le fichier n'est fermé et mis en file d'envoi qu'au retour du nœud, puis envoyé dans les secondes qui suivent : la commande ne montre donc presque jamais rien dans ce scénario.
+>
 
 ```bash
 nt listpendinghints
@@ -257,10 +273,8 @@ nt listpendinghints
 ```bash
 docker exec -it bd510-cass1 nodetool listpendinghints
 ```
+---
 
-```bash
-docker exec -it bd510-cass2 nodetool listpendinghints
-```
 
 ---
 
