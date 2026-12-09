@@ -263,7 +263,7 @@ msh --eval 'db.demo.drop()'
 cql -e 'DROP KEYSPACE IF EXISTS demo';
 ```
 ```bash
-cyp 'MATCH (c:Demo) DELETE c'`
+cyp 'MATCH (c:Demo) DELETE c'
 ```
 ```bash
 es DELETE /demo
