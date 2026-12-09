@@ -34,8 +34,14 @@ cyp
 
 ```cypher
 MATCH (c:Client {id: 42}) RETURN c.prenom, c.nom, c.ville;
+```
+```cypher
 MATCH (c:Client {ville: 'Lyon'}) RETURN c.id, c.nom ORDER BY c.id;
+```
+```cypher
 MATCH (c:Client {id: 42})-[:A_PASSE]->(o:Commande)-[:CONTIENT]->(p:Produit)
+```
+```cypher
 RETURN o.id, o.date, p.nom, o.montant ORDER BY o.date;
 ```
 
@@ -43,6 +49,8 @@ R2 parcourt tous les nœuds `Client` : créez un index et vérifiez le plan.
 
 ```cypher
 CREATE INDEX client_ville IF NOT EXISTS FOR (c:Client) ON (c.ville);
+```
+```cypher
 EXPLAIN MATCH (c:Client {ville: 'Lyon'}) RETURN c.id;
 ```
 
@@ -71,7 +79,11 @@ Résultat attendu : cinq produits recommandés au client 42, et un plan dont cha
 
 ```bash
 es GET '/clients/_doc/42?filter_path=_source'
+```
+```bash
 es GET '/clients/_search?q=ville:lyon&size=20&filter_path=hits.total.value,hits.hits._source.client_id'
+```
+```bash
 es POST '/commandes/_search?filter_path=hits.total.value,hits.hits._source' -d '{
   "query": {"term": {"client_id": 42}},
   "sort": [{"date": "asc"}],
@@ -82,8 +94,12 @@ La force propre du moteur de recherche : l'**analyse du texte** et la **pertinen
 
 ```bash
 es POST /_analyze -d '{"analyzer": "french", "text": "Les commandes livrées à Lyon"}' | jq -c '[.tokens[].token]'
+```
+```bash
 es POST '/clients/_search?filter_path=hits.hits._source.nom,hits.hits._score' -d '{
   "query": {"match": {"ville": {"query": "Lyonn", "fuzziness": "AUTO"}}}, "size": 3}'
+```
+```bash
 es POST '/commandes/_search?filter_path=hits.hits._source.produit,hits.hits._score' -d '{
   "query": {"match": {"produit": "écrans"}}, "size": 3}'
 ```
