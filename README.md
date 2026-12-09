@@ -48,6 +48,11 @@ find . \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +   # droits d'exéc
 ./scripts/check-prereqs.sh          # prérequis (HL00)
 ```
 ```bash
+# Si besoin :
+sudo apt install python-is-python3 -y
+python --version
+```
+```bash
 source scripts/bd510-env.sh         # fonctions lab / pg / rcli / msh / cql / nt / cyp / es
 ```
 ```bash
