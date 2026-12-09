@@ -94,6 +94,11 @@ db.temperatures.aggregate([{ $collStats: { storageStats: {} } }, { $project: { "
 
 Message : les 2 880 mesures sont regroupées en *buckets* compressés par capteur et par période (voir `storageStats`) ; la rétention et l'agrégation par période sont natives. Les moteurs spécialisés (InfluxDB 3, TimescaleDB) poussent plus loin compression et requêtes temporelles.
 
+On resort du shell mongoDB (mongosh) : 
+
+```bash
+exit
+```
 ---
 
 ## D3 – Bascule d'un replica set MongoDB
