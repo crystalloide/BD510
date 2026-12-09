@@ -118,6 +118,10 @@ for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf3 s
 
 Dans `cqlsh` :
 
+```bash
+cql
+```
+
 ```cql
 CONSISTENCY QUORUM;
 TRACING ON;
