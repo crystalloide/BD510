@@ -55,6 +55,9 @@ Le troisième document a un champ `coupon` que les autres n'ont pas : aucune mod
 ## Partie B – Interroger (5 min)
 
 ```js
+db.commandes.find()
+```
+```js
 db.commandes.find({ "client.ville": "Lyon" }, { total: 1 })
 ```
 ```js
