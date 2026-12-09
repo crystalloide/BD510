@@ -92,6 +92,10 @@ db.commandes.find({ client_id: 42 }).explain("executionStats").executionStats.to
 
 Résultat attendu : 300 documents examinés sans index, 5 avec l'index.
 
+```js
+exit
+```
+
 ---
 
 ## Partie D – Cassandra (8 min)
@@ -132,6 +136,10 @@ SELECT client_id, nom FROM clients WHERE ville = 'Lyon';
 ```
 
 La troisième solution, la plus « Cassandra », est une table dédiée `clients_par_ville` avec `PRIMARY KEY ((ville), client_id)`, alimentée par l'application en même temps que `clients`.
+
+```cql
+exit
+```
 
 ---
 
