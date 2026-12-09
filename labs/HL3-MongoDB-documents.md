@@ -31,6 +31,8 @@ msh
 
 ```js
 db.commandes.drop()
+```
+```js
 db.commandes.insertMany([
   { _id: 101, date: ISODate("2026-11-02"), statut: "validée",
     client: { id: 42, nom: "Durand", ville: "Lyon" },
@@ -54,8 +56,14 @@ Le troisième document a un champ `coupon` que les autres n'ont pas : aucune mod
 
 ```js
 db.commandes.find({ "client.ville": "Lyon" }, { total: 1 })
+```
+```js
 db.commandes.find({ "lignes.produit": "Souris" }, { _id: 1 })
+```
+```js
 db.commandes.find({ coupon: { $exists: true } }, { _id: 1, coupon: 1 })
+```
+```js
 db.commandes.aggregate([
   { $match: { statut: "validée" } },
   { $group: { _id: "$client.ville", ca: { $sum: "$total" } } }
@@ -136,7 +144,11 @@ Dans `mongosh` :
 
 ```js
 db.clients.insertMany([{ _id: 42, nom: "Durand", ville: "Lyon" }, { _id: 7, nom: "Martin", ville: "Paris" }])
+```
+```js
 db.commandes_ref.insertMany([{ _id: 201, client_id: 42, total: 89.7 }, { _id: 202, client_id: 7, total: 29.7 }])
+```
+```js
 db.commandes_ref.aggregate([
   { $lookup: { from: "clients", localField: "client_id", foreignField: "_id", as: "client" } },
   { $unwind: "$client" },
