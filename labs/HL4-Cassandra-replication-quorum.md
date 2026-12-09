@@ -280,13 +280,30 @@ docker exec -it bd510-cass1 nodetool listpendinghints
 
 ## Partie E – Retour du nœud (3 min)
 
+
 ```bash
 docker start bd510-cass3
-sleep 40; nt status | grep -E '^(UN|DN)'
-nt listpendinghints
+until [ "$(nt status | grep -c '^UN')" -eq 3 ]; do sleep 5; done; nt status | grep -E '^(UN|DN)'
+sleep 15; docker logs bd510-cass1 2>&1 | grep 'hinted handoff'
+docker exec bd510-cass1 ls -l /var/lib/cassandra/hints
 ```
 
-Résultat attendu : `cass3` revient `UN`, puis la liste des indices se vide : l'écriture de `bob` manquée pendant la panne lui a été transmise (*hinted handoff*). La lecture avec réparation et l'anti-entropie (`nodetool repair`) complètent ce mécanisme : c'est la **cohérence à terme**.
+La boucle `until` attend que les trois nœuds soient `UN` (30 à 60 secondes). 
+
+Résultat attendu :
+
+```text
+... Finished hinted handoff of file <Host ID de cass3>-<horodatage>-<version>.hints to endpoint /172.x.x.x:7000: <Host ID de cass3>
+total 0
+```
+
+>Dès que `cass1` voit `cass3` revenu, il ferme le fichier d'indices, le rejoue vers `cass3` puis le supprime : l'écriture de `bob` manquée pendant la panne est transmise (*hinted handoff*). 
+>
+>Si la ligne `Finished hinted handoff` n'apparaît pas encore, relancez la commande `docker logs` 10 secondes plus tard. 
+>
+>Les indices ne sont gardés que 3 heures (`max_hint_window`) : au-delà, la lecture avec réparation et l'anti-entropie (`nodetool repair`) prennent le relais. 
+>
+>C'est la **cohérence à terme**.
 
 ---
 
