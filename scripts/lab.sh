@@ -10,7 +10,7 @@
 #         lab.sh ajoute SERVICE...  demarre des services sans arreter les autres
 #         lab.sh stop               arrete tous les conteneurs BD510 (donnees conservees)
 #         lab.sh cassandra-solo     ramene l'anneau Cassandra a cass1 seul (fin de HL4)
-#         lab.sh telecharge         telecharge les images de tous les moteurs (HL00)
+#         lab.sh telecharge         telecharge les images et construit celle de HBase (HL00)
 #         lab.sh verifie            demarre et teste chaque moteur l'un apres l'autre (HL00)
 # Raccourci apres "source ~/BD510/scripts/bd510-env.sh" : lab HL4
 # =============================================================================
@@ -24,7 +24,7 @@ WAIT_TIMEOUT=900          # secondes : l'anneau Cassandra de HL4 demande 3 a 5 m
 
 # Un profil Compose par moteur : tous sont actives ici, seuls les services cites demarrent
 PROFILE_ARGS=()
-for p in postgres redis mongo cassandra neo4j elasticsearch mongo-rs; do PROFILE_ARGS+=(--profile "${p}"); done
+for p in postgres redis mongo cassandra neo4j elasticsearch mongo-rs hbase; do PROFILE_ARGS+=(--profile "${p}"); done
 
 declare -A LAB=(
   [HL1]="postgres"
@@ -40,11 +40,11 @@ declare -A LAB=(
   [D1]="mongo"
   [D2]="mongo"
   [D3]="mongo-rs1 mongo-rs2 mongo-rs3"
-  [D4]=""
+  [D4]="hbase"
   [D5]="redis mongo cass1 neo4j elasticsearch"
 )
 ORDER=(HL1 HL2 HL3 HL4 HL5 HL7A HL7B HL8 HL9 HL10 D1 D2 D3 D4 D5)
-SERVICES="postgres redis mongo cass1 cass2 cass3 neo4j elasticsearch mongo-rs1 mongo-rs2 mongo-rs3"
+SERVICES="postgres redis mongo cass1 cass2 cass3 neo4j elasticsearch mongo-rs1 mongo-rs2 mongo-rs3 hbase"
 
 usage() { sed -n '7,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
@@ -70,7 +70,7 @@ running_services() {
 mib() { local v="${1,,}"; case "${v}" in *g) echo $(( ${v%g} * 1024 ));; *m) echo "${v%m}";; *) echo 0;; esac; }
 svc_mib() {
   case "$1" in
-    postgres) echo 256;;  redis) echo 384;;  mongo) echo 768;;  neo4j) echo 1024;;  mongo-rs*) echo 512;;
+    postgres) echo 256;;  redis) echo 384;;  mongo) echo 768;;  neo4j|hbase) echo 1024;;  mongo-rs*) echo 512;;
     cass*) mib "$(env_val CASSANDRA_MEM_LIMIT)";;
     elasticsearch) mib "$(env_val ES_MEM_LIMIT)";;
     *) echo 0;;
@@ -164,6 +164,11 @@ switch_lab() {
   if [[ -z "${wanted}" ]]; then echo ">> ${id} : aucun moteur necessaire."; return 0; fi
 
   echo ">> ${id} : demarrage de ${wanted} (limite memoire $(total_go "${wanted}"))"
+  if has "${wanted}" hbase \
+     && ! docker image inspect "bd510/hbase:$(env_val HBASE_VERSION || true)" > /dev/null 2>&1 \
+     && ! docker image inspect "bd510/hbase:2.6.7" > /dev/null 2>&1; then
+    echo ">> Premiere fois : construction de l'image HBase depuis la distribution Apache (1 a 3 min)..."
+  fi
   if has "${wanted}" cass2; then
     start_services cass1
     if ! exists bd510-cass2 && ! exists bd510-cass3; then
@@ -220,11 +225,12 @@ v_neo4j() { docker exec bd510-neo4j cypher-shell -u neo4j -p "$(env_val NEO4J_PA
               'CALL dbms.components() YIELD versions RETURN versions[0]' | tail -1; }
 v_es()    { curl -s -u "elastic:$(env_val ELASTIC_PASSWORD)" http://localhost:9200 | jq -r .version.number; }
 v_rs()    { docker exec bd510-mongo-rs1 mongosh --quiet --eval 'rs.status().members.length + " membres"'; }
+v_hbase() { docker exec bd510-hbase hbase version 2> /dev/null | awk '/^HBase [0-9]/ { print $2; exit }'; }
 
 verify_all() {
   local etape lab nom fn v out prev="" ko=0 bilan=""
   for etape in "HL1 PostgreSQL v_pg" "HL2 Redis v_redis" "HL3 MongoDB v_mongo" "HL8 Cassandra v_cass" \
-               "HL7B Neo4j v_neo4j" "HL7B Elasticsearch v_es" "HL5 Replica-set v_rs"; do
+               "HL7B Neo4j v_neo4j" "HL7B Elasticsearch v_es" "HL5 Replica-set v_rs" "D4 HBase v_hbase"; do
     read -r lab nom fn <<< "${etape}"
     if [[ "${lab}" != "${prev}" ]]; then
       echo; echo "=== lab ${lab} ==="
@@ -253,7 +259,7 @@ case "${cmd,,}" in
   stop|arret)        stop_all ;;
   ajoute)            add_services "$@" ;;
   cassandra-solo)    cassandra_solo ;;
-  telecharge)        dc pull ;;
+  telecharge)        dc pull --ignore-buildable && dc build hbase ;;
   verifie)           verify_all ;;
   *)
     id="${cmd^^}"

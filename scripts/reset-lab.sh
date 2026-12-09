@@ -13,7 +13,7 @@ read -r -p "Supprimer TOUTES les donnees des moteurs BD510 ? (oui/non) " answer
 [[ "${answer}" == "oui" ]] || { echo "Abandon."; exit 1; }
 
 profiles=()
-for p in postgres redis mongo cassandra neo4j elasticsearch mongo-rs; do profiles+=(--profile "${p}"); done
+for p in postgres redis mongo cassandra neo4j elasticsearch mongo-rs hbase; do profiles+=(--profile "${p}"); done
 docker compose "${profiles[@]}" down -v --remove-orphans
 if [[ "${1:-}" == "--all" ]]; then
   rm -f "${BD510_HOME}/docker/.env"

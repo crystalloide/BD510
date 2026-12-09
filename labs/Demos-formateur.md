@@ -1,7 +1,7 @@
 ## BD510 – Démonstrations formateur (D1 à D5)
 
 > Cinq démonstrations de 10 à 15 min, intégrées aux créneaux de cours de l'horogramme.
-> Environnement : le même que celui des stagiaires (`source ~/BD510/scripts/bd510-env.sh`), plus la pile du dépôt **crystalloide/HDD** pour HBase (D4).
+> Environnement : le même que celui des stagiaires (`source ~/BD510/scripts/bd510-env.sh`), y compris HBase autonome pour D4 (`lab D4`).
 > Moteurs : `lab D1`, `lab D3`, `lab D5`… démarrent les moteurs de la démonstration et arrêtent les autres. Pour garder ceux qui tournent déjà (un hand-lab en cours sur le poste formateur), utilisez plutôt `lab ajoute <service>` (`lab liste` donne les services de chaque démo).
 > MongoDB a l'authentification activée : ouvrez toujours `mongosh` avec la fonction **`msh`** (utilisateur `bd510`, base `bd510`), jamais avec un simple `docker exec -it bd510-mongo mongosh`, qui se connecte sans compte et reçoit `Unauthorized`.
 
@@ -35,12 +35,6 @@ db.phrases.aggregate([
 ```
 
 Résultat attendu : `chat 3`, `chien 2`, `oiseau 1`, exactement le schéma de la diapositive 46. Le même calcul en Python, étape par étape :
-
-On resort du shell mongoDB (mongosh) : 
-
-```bash
-exit
-```
 
 ```bash
 python3 - <<'EOF'
@@ -94,11 +88,6 @@ db.temperatures.aggregate([{ $collStats: { storageStats: {} } }, { $project: { "
 
 Message : les 2 880 mesures sont regroupées en *buckets* compressés par capteur et par période (voir `storageStats`) ; la rétention et l'agrégation par période sont natives. Les moteurs spécialisés (InfluxDB 3, TimescaleDB) poussent plus loin compression et requêtes temporelles.
 
-On resort du shell mongoDB (mongosh) : 
-
-```bash
-exit
-```
 ---
 
 ## D3 – Bascule d'un replica set MongoDB
@@ -161,7 +150,23 @@ Message : élection en une dizaine de secondes (`electionTimeoutMillis` = 10 s),
 
 ---
 
-## D4 – HBase shell (pile du dépôt crystalloide/HDD)
+## D4 – HBase shell (HBase autonome, conteneur `bd510-hbase`)
+
+Le conteneur `bd510-hbase` fait tourner HBase 2.6.7 en mode **autonome** (*standalone*) : HMaster, RegionServer et ZooKeeper embarqué dans **une seule JVM**, données sur le disque local du conteneur (volume `hbasedata`), sans HDFS. C'est suffisant pour montrer le modèle de données et le shell ; la répartition des régions entre plusieurs RegionServer reste à la diapositive 62 (grappe complète avec HDFS : pile Docker du dépôt crystalloide/HDD).
+
+**Étape 1 – Démarrer HBase** (avant la séance, 1 min) :
+
+```bash
+lab D4
+```
+
+La première fois, `lab` construit l'image à partir de la distribution Apache (`docker/hbase/Dockerfile`, environ 300 Mo à télécharger) : comptez 1 à 3 minutes de plus. Résultat attendu : `bd510-hbase` *(healthy)*. L'interface web du HMaster, <http://localhost:16010>, montre le serveur, les tables et leurs régions.
+
+**Étape 2 – Démonstration** (en séance) : ouvrez le shell avec `hsh`, puis saisissez les commandes une à une.
+
+```bash
+hsh
+```
 
 ```text
 create 'clients', 'info', {NAME => 'stats', VERSIONS => 3}
@@ -177,6 +182,17 @@ get 'clients', 'client#0042', {COLUMN => 'stats:visites', VERSIONS => 3}
 scan 'clients', {STARTROW => 'client#0050', STOPROW => 'client#0200'}
 describe 'clients'
 ```
+
+Résultat attendu : le premier `get` renvoie 3 cellules (`info:nom`, `info:ville`, `stats:visites` = 17, la version la plus récente) ; le second renvoie les deux versions horodatées de `stats:visites` (17 puis 16) ; le `scan` renvoie `client#0057` et `client#0103`, dans l'ordre des clés, mais pas `client#0042`, hors de la plage ; `describe` montre `VERSIONS => '3'` pour `stats` et `'1'` pour `info`.
+
+**Étape 3 – Nettoyage** (dans le shell), puis `exit` :
+
+```text
+disable 'clients'
+drop 'clients'
+```
+
+Le prochain `lab` arrête HBase ; `lab stop` l'arrête tout de suite.
 
 Message : familles déclarées à la création, colonnes libres, plusieurs versions horodatées par cellule, `scan` sur une plage de clés triées : la table de la diapositive 63.
 

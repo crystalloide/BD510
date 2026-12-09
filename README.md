@@ -4,7 +4,7 @@ Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales 
 
 | | |
 |---|---|
-| Versions | **PostgreSQL 19**, **Redis 8.12**, **MongoDB 9.0**, **Cassandra 5.0**, **Neo4j 2026.10** (Community), **Elasticsearch 9.5.7** – Docker Engine 29.x + Compose v2 |
+| Versions | **PostgreSQL 19**, **Redis 8.12**, **MongoDB 9.0**, **Cassandra 5.0**, **Neo4j 2026.10** (Community), **Elasticsearch 9.5.7**, **HBase 2.6.7** (autonome, démo D4) – Docker Engine 29.x + Compose v2 |
 | Poste stagiaire | VM **Ubuntu 24.04** sous Hyper-V **ou** **Ubuntu 24.04 sous WSL2** – 4 vCPU, **8 Go de RAM** recommandés (6 Go minimum), 40 Go de disque |
 | Architecture | un conteneur par moteur, **démarrés hand-lab par hand-lab** (`lab HL4`) : 4 Go de mémoire au plus en même temps ; Cassandra en anneau de 3 nœuds pour HL4, replica set MongoDB optionnel ; authentification activée, ports publiés sur 127.0.0.1 uniquement |
 | Support | `BD510_Les_fondamentaux_du_NoSQL_v1.1.pptx` (les numéros de diapositives des labs renvoient à cette version) |
@@ -29,9 +29,6 @@ Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales 
 ## Démarrage rapide
 
 ```bash
-cd ~/
-```
-```bash
 rm -Rf ~/BD510
 ```
 ```bash
@@ -48,15 +45,10 @@ find . \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +   # droits d'exéc
 ./scripts/check-prereqs.sh          # prérequis (HL00)
 ```
 ```bash
-# Si besoin :
-sudo apt install python-is-python3 -y
-python --version
-```
-```bash
 source scripts/bd510-env.sh         # fonctions lab / pg / rcli / msh / cql / nt / cyp / es
 ```
 ```bash
-lab telecharge                      # images de tous les moteurs (~6 Go, une seule fois)
+lab telecharge                      # images des moteurs + construction de l'image HBase (~6,5 Go, une fois)
 ```
 ```bash
 lab HL1                             # démarre PostgreSQL seul, pour le premier hand-lab
@@ -83,6 +75,7 @@ Seuls les moteurs du hand-lab en cours tournent. `lab <lab>` (script `scripts/la
 | `lab HL9` | `mongo`, `cass1`, `elasticsearch` (+ `lab ajoute neo4j` pour le bonus) | 4 Go (5 Go) |
 | `lab D1`, `lab D2` | `mongo` | 0,75 Go |
 | `lab D3` | `mongo-rs1` à `mongo-rs3` | 1,5 Go |
+| `lab D4` | `hbase` (HBase autonome : HMaster, RegionServer et ZooKeeper dans une JVM) | 1 Go |
 | `lab D5` | `redis`, `mongo`, `cass1`, `neo4j`, `elasticsearch` (poste formateur) | 5,38 Go |
 
 Ces limites sont des plafonds (`mem_limit`) : la consommation réelle est plus basse. Sur un poste de moins de 7 Gio, Elasticsearch reçoit 1,5 Go au lieu de 2 Go (`init-env.sh`).
@@ -111,6 +104,7 @@ BD510/
 │   ├── docker-compose.yml     postgres, redis, mongo, cass1-3, neo4j, elasticsearch, mongo-rs1-3
 │   ├── .env                   généré, NON versionné (secrets)
 │   ├── postgres/init/         table comptes (HL1)
+│   ├── hbase/                 image HBase autonome (Dockerfile, hbase-site.xml) pour la démo D4
 │   └── mongo-rs/init-rs.js    initialisation du replica set
 └── data/
     ├── generators/gen_dataset.py   générateur déterministe (graine 510)

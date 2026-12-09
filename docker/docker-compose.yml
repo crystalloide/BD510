@@ -1,14 +1,15 @@
 # =============================================================================
 # BD510 - Les fondamentaux du NoSQL : environnement des hand-labs
 #   Moteurs : PostgreSQL (reference relationnelle), Redis, MongoDB, Cassandra,
-#             Neo4j, Elasticsearch - un conteneur par moteur
+#             Neo4j, Elasticsearch, HBase (demo D4) - un conteneur par moteur
 #   Un profil Compose par moteur : "docker compose up -d" seul ne demarre RIEN.
 #   Chaque hand-lab demarre uniquement ses moteurs avec scripts/lab.sh (fonction "lab") :
 #     lab HL1 -> postgres              lab HL7a -> redis, mongo, cass1
 #     lab HL2 -> redis                 lab HL7b -> neo4j, elasticsearch
 #     lab HL3 -> mongo                 lab HL8  -> cass1
 #     lab HL4 -> cass1, cass2, cass3   lab HL9  -> mongo, cass1, elasticsearch
-#     lab HL5 -> mongo-rs1 a 3         lab liste : tableau complet avec la memoire
+#     lab HL5 -> mongo-rs1 a 3         lab D4   -> hbase (autonome, ZooKeeper embarque)
+#     lab liste : tableau complet avec la memoire
 #   Les moteurs inutiles au lab sont arretes ; leurs donnees restent dans les volumes.
 #   Tous les ports sont publies sur ${BIND_IP} (127.0.0.1 par defaut) :
 #   une base de donnees n'est jamais exposee sur le reseau sans raison.
@@ -286,6 +287,39 @@ services:
       - ./mongo-rs/init-rs.js:/init-rs.js:ro
     command: ["mongosh", "--quiet", "--host", "mongo-rs1", "/init-rs.js"]
 
+  # ---------------------------------------------------------------------------
+  # HBase autonome (demo D4) : HMaster, RegionServer et ZooKeeper embarque dans
+  # une seule JVM, donnees sur le disque local du conteneur. Image construite
+  # localement (hbase/Dockerfile) depuis la distribution Apache : le premier
+  # "lab D4" (ou "lab telecharge") la construit en 1 a 3 minutes.
+  # ---------------------------------------------------------------------------
+  hbase:
+    build:
+      context: ./hbase
+      args:
+        HBASE_VERSION: ${HBASE_VERSION:-2.6.7}
+    image: bd510/hbase:${HBASE_VERSION:-2.6.7}
+    container_name: bd510-hbase
+    hostname: hbase
+    restart: unless-stopped
+    profiles: ["hbase"]
+    mem_limit: 1g
+    environment:
+      HBASE_HEAPSIZE: "512"            # Mo (sans unite : accepte par toutes les versions de bin/hbase)
+    volumes:
+      - hbasedata:/data
+    ports:
+      - "${BIND_IP}:16010:16010"     # interface web du HMaster
+    networks:
+      - bd510
+    healthcheck:
+      # pret quand le HMaster actif compte au moins un RegionServer (metriques JMX)
+      test: ["CMD-SHELL", "curl -sf 'http://localhost:16010/jmx?qry=Hadoop:service=HBase,name=Master,sub=Server' | grep -Eq '\"numRegionServers\" *: *[1-9]'"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
 networks:
   bd510:
     name: bd510
@@ -302,3 +336,4 @@ volumes:
   mongors1:
   mongors2:
   mongors3:
+  hbasedata:

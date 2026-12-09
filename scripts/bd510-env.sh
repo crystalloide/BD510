@@ -12,6 +12,7 @@
 #   nt  [1|2|3] COMMANDE      -> nodetool sur le noeud Cassandra 1, 2 ou 3
 #   cyp [requete]             -> cypher-shell (Neo4j)
 #   es METHODE CHEMIN [opts]  -> API REST Elasticsearch (utilisateur elastic)
+#   hsh [options]             -> hbase shell (HBase autonome, demo D4)
 #   esbulk CHEMIN FICHIER     -> API _bulk (Content-Type x-ndjson)
 #   bd510_passwords           -> affiche les mots de passe du .env
 # =============================================================================
@@ -22,7 +23,7 @@ export ES_URL="http://localhost:9200"
 # docker compose dans docker/.env : une variable exportee dans le shell masquerait le fichier
 # (priorite du shell). COMPOSE_PROFILES n'est plus utilise : lab.sh choisit les services.
 unset COMPOSE_PROFILES POSTGRES_VERSION REDIS_VERSION MONGO_VERSION CASSANDRA_VERSION \
-      NEO4J_VERSION ES_VERSION BIND_IP CASSANDRA_HEAP CASSANDRA_MEM_LIMIT ES_HEAP ES_MEM_LIMIT
+      NEO4J_VERSION ES_VERSION HBASE_VERSION BIND_IP CASSANDRA_HEAP CASSANDRA_MEM_LIMIT ES_HEAP ES_MEM_LIMIT
 if [[ -f "${BD510_HOME}/docker/.env" ]]; then
   while IFS='=' read -r _k _v; do
     [[ "${_k}" =~ ^(PG|REDIS|MONGO|NEO4J|ELASTIC)_PASSWORD$ ]] && export "${_k}=${_v}"
@@ -53,6 +54,7 @@ nt()   {
   docker exec "bd510-cass${n}" nodetool "$@"
 }
 cyp()  { docker exec "$(_bd510_it)" bd510-neo4j cypher-shell -u neo4j -p "${NEO4J_PASSWORD}" "$@"; }
+hsh()  { docker exec "$(_bd510_it)" bd510-hbase hbase shell "$@"; }
 
 es() {
   local method="$1" path="$2"

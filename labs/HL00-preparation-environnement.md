@@ -1,7 +1,7 @@
 ## BD510 – HL00 : préparation du poste stagiaire
 
 > **Formation BD510 – Les fondamentaux du NoSQL**
-> Projet / dépôt GitHub : **BD510** – Versions : PostgreSQL 19, Redis 8.12, MongoDB 9.0, Cassandra 5.0, Neo4j 2026.10, Elasticsearch 9.5.7 – Docker Engine 29.x, Ubuntu 24.04 LTS
+> Projet / dépôt GitHub : **BD510** – Versions : PostgreSQL 19, Redis 8.12, MongoDB 9.0, Cassandra 5.0, Neo4j 2026.10, Elasticsearch 9.5.7, HBase 2.6.7 (démo D4) – Docker Engine 29.x, Ubuntu 24.04 LTS
 > Durée : 45 min, **à faire avant la formation** (TP00)
 
 ## Objectifs
@@ -17,8 +17,8 @@
 |---|---|---|---|
 | vCPU | 2 | **4** | 3 moteurs au plus en même temps (HL4 : 3 nœuds Cassandra) |
 | RAM (VM ou WSL) | 6 Go | **8 Go** | `lab` ne démarre que les moteurs du hand-lab en cours : 4 Go au plus pour les conteneurs (HL9) |
-| Disque libre | 20 Go | **40 Go** | images Docker (~6 Go) et volumes de données |
-| Réseau | accès Internet | – | `download.docker.com`, Docker Hub, `docker.elastic.co`, `github.com` |
+| Disque libre | 20 Go | **40 Go** | images Docker (~6,5 Go) et volumes de données |
+| Réseau | accès Internet | – | `download.docker.com`, Docker Hub, `docker.elastic.co`, `github.com`, `dlcdn.apache.org` et `archive.apache.org` (HBase) |
 
 > Toutes les commandes sont à exécuter **dans le terminal Ubuntu** (VM ou WSL), sauf mention « PowerShell ».
 
@@ -158,13 +158,13 @@ Les moteurs ne tournent pas en permanence : au début de chaque hand-lab, la com
 lab liste
 ```
 
-Le téléchargement des images (~6 Go) se fait **avant** la formation :
+Le téléchargement des images (~6,5 Go) se fait **avant** la formation ; l'image HBase de la démo D4 est construite sur le poste à partir de la distribution Apache :
 
 ```bash
 lab telecharge
 ```
 
-Vérifiez ensuite chaque moteur. `lab verifie` les démarre l'un après l'autre (3 Go au plus à la fois), lit leur version puis les arrête tous (5 min environ) :
+Vérifiez ensuite chaque moteur. `lab verifie` les démarre l'un après l'autre (3 Go au plus à la fois), lit leur version puis les arrête tous (5 à 8 min, dont la construction de l'image HBase la première fois) :
 
 ```bash
 lab verifie
@@ -181,6 +181,7 @@ Résultat attendu, en fin de sortie :
   [ OK ] Neo4j          2026.10.x
   [ OK ] Elasticsearch  9.5.7
   [ OK ] Replica-set    3 membres
+  [ OK ] HBase          2.6.7
 ```
 
 Facultatif, pour tester le lab le plus lourd (anneau Cassandra de 3 nœuds, 3,75 Go, 3 à 5 minutes) :
@@ -202,5 +203,7 @@ Résultat attendu : trois lignes `UN` (*Up / Normal*). `lab stop` arrête les tr
 | `ECHEC du demarrage` sur `cass1`, `cass2` ou `cass3` | `docker inspect -f 'OOMKilled={{.State.OOMKilled}} Restarts={{.RestartCount}}' bd510-cass1` et `docker logs bd510-cass1 2>&1 | tail -30` ; vérifiez `CASSANDRA_MEM_LIMIT=1280m` dans `docker/.env` et l'absence de `memlock` dans le bloc `x-cassandra`, puis relancez la même commande `lab` |
 | `cass2` ou `cass3` reste `starting` pendant `lab HL4` | normal pendant 1 à 2 minutes par nœud ; sinon `docker logs bd510-cass2 | tail -20` (mémoire insuffisante : fermez les autres applications) |
 | `bd510-elasticsearch` redémarre en boucle (HL7b, HL9) | `vm.max_map_count` trop bas : étape 3 |
+| `lab D4` ou `lab telecharge` : échec de `curl` pendant la construction de l'image HBase | `dlcdn.apache.org` et `archive.apache.org` doivent être joignables (proxy d'entreprise : variables `HTTPS_PROXY` du démon Docker) ; relancez ensuite `lab D4` |
+| `bd510-hbase` reste `starting` plus de 3 minutes | `docker logs bd510-hbase 2>&1 | tail -30` ; si le volume est incohérent après un arrêt brutal : `docker rm -f bd510-hbase && docker volume rm bd510_hbasedata`, puis `lab D4` |
 | `permission denied ... docker.sock` | `newgrp docker` ou fermez et rouvrez la session |
 | Fonctions `lab`, `pg`, `rcli`, `msh` inconnues | `source ~/BD510/scripts/bd510-env.sh` |

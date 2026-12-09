@@ -38,6 +38,7 @@ MONGO_VERSION=9.0
 CASSANDRA_VERSION=5.0
 NEO4J_VERSION=2026.10-community
 ES_VERSION=9.5.7
+HBASE_VERSION=2.6.7        # image construite localement (docker/hbase), demo D4
 
 # Adresse d'ecoute des ports publies : 127.0.0.1 = poste local uniquement
 BIND_IP=127.0.0.1
