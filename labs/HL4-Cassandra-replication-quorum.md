@@ -138,7 +138,7 @@ CONSISTENCY QUORUM;
 TRACING ON;
 ```
 ```cql
-INSERT INTO hl4.soldes (compte, solde) VALUES ('alice', 100);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('alice', 100);
 ```
 ```cql
 TRACING OFF;
@@ -147,7 +147,7 @@ TRACING OFF;
 CONSISTENCY ALL;
 ```
 ```cql
-SELECT * FROM hl4.soldes WHERE compte = 'alice';
+SELECT * FROM hl4_rf3.soldes WHERE compte = 'alice';
 ```
 
 Résultat attendu : la trace montre le coordinateur (`cass1`) qui envoie la mutation aux **3 répliques** (`Sending MUTATION_REQ message to /172...`) et attend 2 accusés de réception en `QUORUM`. Le niveau est un **paramètre de chaque requête**, pas du cluster.
@@ -179,40 +179,87 @@ cql
 CONSISTENCY ALL;
 ```
 ```cql
-INSERT INTO hl4.soldes (compte, solde) VALUES ('bob', 50);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('bob', 50);
 ```
+
+>Cela va échouer car il manque un noeud sur les 3 nécessaires pour respecter RF=3 
+>
+>( Rappel : cette table **soldes** est stockée avec les règles du keyspace **hl4_rf3** : c'est à dire 1 enregistrement est stocké sur 3 noeuds distincts dans le Datacenter DC1)
+>
+>Cela signifie que, dans notre exemple, dès qu'un noeud du Datacenter est absent, on n'atteint plus le niveau de cohérence exigé (ou **Consistency Level**) demandé (**CL=ALL**) : 
+>
+>soit 3 noeuds pour une table dans un Keyspace créé avec RF=3 
+
+Revenons à une exigence moins forte : CL=2 ( = "QUORUM" dans notre cas puisque nous avons RF=3 défini pour le keyspace de la table) 
+
 ```cql
 CONSISTENCY QUORUM;
 ```
+
 ```cql
-INSERT INTO hl4.soldes (compte, solde) VALUES ('bob', 50);
+INSERT INTO hl4_rf3.soldes (compte, solde) VALUES ('bob', 50);
 ```
+
 ```cql
-SELECT * FROM hl4.soldes;
+SELECT * FROM hl4_rf3.soldes;
 ```
+
+La mise à jour doit réussir : seuls 2 noeuds acquittent la mise à jour, mais c'est suffisant pour respecter le QUORUM exigé
+
+```cql
+exit;
+```
+
+On regarde maintenant ce qu'il se passe pour une table **soldes** créée dans un Keyspace **hl4_rf1** avec RF =1 : 1 enregistrement (partition) est stockée sur un seul des noeuds constituant le cluster Cassadra :
+
+```bash
+nt getendpoints hl4_rf1 soldes alice
+```
+
+> Pour info, cette commande est équivalente à **docker exec -it bd510-cass1 nodetool getendpoints hl4_rf3 soldes alice**
+
+```bash
+cql;
+```
+
 ```cql
 CONSISTENCY ONE;
 ```
+
 ```cql
-SELECT * FROM hl4_rf1.soldes WHERE compte = 'xxx';
+SELECT * FROM hl4_rf1.soldes WHERE compte = 'alice';
 ```
 
-Remplacez `xxx` par le compte hébergé sur `cass3` (partie B). Résultat attendu :
+Selon votre cas, remplacez `alice` par une partition hébergée sur `cass3` (partie B). 
+
+Résultat attendu :
 
 ```text
-... Unavailable ... message="Cannot achieve consistency level ALL" info={'consistency': 'ALL', 'required_replicas': 3, 'alive_replicas': 2}
+... Unavailable ... message="Cannot achieve consistency level ALL" info={'consistency': 'ALL', 'required_replicas': 1, 'alive_replicas': 0}
 ```
 
-puis l'écriture et la lecture en `QUORUM` **réussissent** (2 répliques vivantes sur 3), et la lecture en `ONE` du compte hébergé sur `cass3` **échoue** : avec un facteur de réplication de 1, un nœud perdu rend ses données indisponibles.
+Conclusion : la lecture en CL `ONE` de l'enregistrement hébergé sur `cass3` **échoue** : avec un facteur de réplication de 1, un nœud perdu rend ses données indisponibles.
 
 ```cql
 exit
 ```
 
-Le coordinateur a gardé un **indice** (*hint*) pour `cass3` :
+Revenons maintenant sur notre insertion tout à l'heure qui avait réussie malgré l'absence d'un noeud ( 2 replicas ont confirmé l'écriture sur les 3 normalement attendus pour RF=3) : 
+
+Le noeud coordinateur a gardé un **indice** (*hint*) pour le noeud absent `cass3` :
 
 ```bash
 nt listpendinghints
+```
+
+> Pour info, cette commande est équivalente à **docker exec -it bd510-cass1 nodetool listpendinghints**
+
+```bash
+docker exec -it bd510-cass1 nodetool listpendinghints
+```
+
+```bash
+docker exec -it bd510-cass2 nodetool listpendinghints
 ```
 
 ---
