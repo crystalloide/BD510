@@ -1,7 +1,7 @@
 ## BD510 – HL1 : transactions ACID et MVCC sous PostgreSQL 19
 
 > **Chapitre 1 – Introduction** (diapositives 10 et 49 du support v1.1)
-> Prérequis : HL00 terminé, conteneur `bd510-postgres` *healthy* – Durée : **20 min**
+> Prérequis : HL00 terminé – Démarrage : `lab HL1` (PostgreSQL seul) – Durée : **20 min**
 > Blocs `sql` → session `psql` ouverte avec la commande `pg`.
 
 ## Objectifs
@@ -11,6 +11,16 @@
 - Provoquer un **conflit d'écriture** en isolation `REPEATABLE READ`.
 
 Cette référence relationnelle servira de point de comparaison pour la cohérence à terme des moteurs NoSQL (chapitre 2).
+
+---
+
+## Démarrage (1 min)
+
+```bash
+lab HL1
+```
+
+Résultat attendu : `bd510-postgres` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 

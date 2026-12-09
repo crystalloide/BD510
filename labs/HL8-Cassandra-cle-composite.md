@@ -1,7 +1,7 @@
 ## BD510 – HL8 : modéliser par la requête, la clé composite Cassandra
 
 > **Chapitre 4 – Mise en œuvre** (diapositives 81, 84 à 87 et 89 du support v1.1)
-> Prérequis : keyspace `bd510` créé en HL7a, conteneur `bd510-cass1` *healthy* – Durée : **25 min**
+> Prérequis : keyspace `bd510` créé en HL7a – Démarrage : `lab HL8` (Cassandra sur `cass1`) – Durée : **25 min**
 > Jeu de données : `data/mesures.csv`, 10 000 mesures (5 capteurs, 2 jours, une mesure toutes les 86 s).
 
 ## Objectifs
@@ -9,6 +9,16 @@
 - Créer une table dont la **clé composite** décrit la requête : partition `(capteur, jour)`, tri par `heure`.
 - Comparer une requête **sur une partition** et une requête **sans clé de partition**.
 - Appliquer la règle « **une requête, une table** ».
+
+---
+
+## Démarrage (1 min)
+
+```bash
+lab HL8
+```
+
+Résultat attendu : `bd510-cass1` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 

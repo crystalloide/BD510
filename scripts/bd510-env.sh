@@ -3,6 +3,7 @@
 # BD510 - Variables et fonctions d'aide pour le shell (a "sourcer")
 #   source ~/BD510/scripts/bd510-env.sh
 # Fonctions (interactives dans un terminal, utilisables aussi dans un pipe) :
+#   lab HL4 | liste | etat ...-> demarre les moteurs d'un hand-lab, arrete les autres (lab.sh)
 #   bdc ARGS...               -> docker compose dans ~/BD510/docker
 #   pg  [options psql]        -> psql sur la base bd510 (PostgreSQL)
 #   rcli [commande]           -> redis-cli (Redis)
@@ -17,9 +18,9 @@
 export BD510_HOME="${BD510_HOME:-${HOME}/BD510}"
 export ES_URL="http://localhost:9200"
 
-# Seuls les mots de passe sont exportes. COMPOSE_PROFILES, les versions et la memoire restent
-# lus par docker compose dans docker/.env : une variable exportee dans le shell masquerait
-# le fichier (priorite du shell), et set-profiles.sh serait sans effet.
+# Seuls les mots de passe sont exportes. Les versions et la memoire restent lues par
+# docker compose dans docker/.env : une variable exportee dans le shell masquerait le fichier
+# (priorite du shell). COMPOSE_PROFILES n'est plus utilise : lab.sh choisit les services.
 unset COMPOSE_PROFILES POSTGRES_VERSION REDIS_VERSION MONGO_VERSION CASSANDRA_VERSION \
       NEO4J_VERSION ES_VERSION BIND_IP CASSANDRA_HEAP CASSANDRA_MEM_LIMIT ES_HEAP ES_MEM_LIMIT
 if [[ -f "${BD510_HOME}/docker/.env" ]]; then
@@ -35,6 +36,7 @@ fi
 _bd510_it() { if [[ -t 0 && -t 1 ]]; then echo "-it"; else echo "-i"; fi; }
 _bd510_node() { if [[ "${1:-}" =~ ^[1-3]$ ]]; then echo "$1"; else echo 1; fi; }
 
+lab()  { "${BD510_HOME}/scripts/lab.sh" "$@"; }
 bdc()  { (cd "${BD510_HOME}/docker" && docker compose "$@"); }
 pg()   { docker exec "$(_bd510_it)" bd510-postgres psql -U bd510 -d bd510 "$@"; }
 rcli() { docker exec "$(_bd510_it)" bd510-redis redis-cli "$@"; }

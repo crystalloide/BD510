@@ -1,7 +1,7 @@
 ## BD510 – HL2 : Redis, clé-valeur et structures de données
 
 > **Chapitre 2 – Caractéristiques NoSQL** (diapositives 29, 35 et 57 du support v1.1)
-> Prérequis : conteneur `bd510-redis` *healthy* – Durée : **20 min**
+> Démarrage : `lab HL2` (Redis seul) – Durée : **20 min**
 > Blocs `redis` → session `redis-cli` ouverte avec la commande `rcli` (authentification automatique).
 
 ## Objectifs
@@ -9,6 +9,16 @@
 - Manipuler les opérations de base d'un entrepôt clé-valeur : lire, écrire, supprimer **par la clé**.
 - Utiliser l'expiration (TTL) et les structures typées de Redis (hash, ensemble trié).
 - Constater qu'on ne peut pas **chercher par contenu** sans index construit par l'application.
+
+---
+
+## Démarrage (1 min)
+
+```bash
+lab HL2
+```
+
+Résultat attendu : `bd510-redis` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 

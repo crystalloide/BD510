@@ -1,7 +1,7 @@
 ## BD510 – HL4 : Cassandra, réplication, hachage cohérent et quorum
 
 > **Chapitre 2 – Caractéristiques NoSQL** (diapositives 41, 43 à 45, 47, 48 et 60 du support v1.1)
-> Prérequis : profil `cassandra3`, conteneurs `bd510-cass1`, `bd510-cass2`, `bd510-cass3` *healthy* – Durée : **30 min**
+> Démarrage : `lab HL4` (anneau de 3 nœuds Cassandra, 3 à 5 min) – Durée : **30 min**
 > Blocs `cql` → session `cqlsh` ouverte avec `cql` (nœud 1) ; blocs `bash` → terminal Ubuntu.
 
 ## Objectifs
@@ -10,6 +10,16 @@
 - Voir le **hachage cohérent** désigner les répliques de chaque clé.
 - Régler la cohérence requête par requête (`ONE`, `QUORUM`, `ALL`) et vérifier **R + W > N**.
 - Arrêter un nœud : quels niveaux de cohérence restent disponibles ?
+
+---
+
+## Démarrage (3 à 5 min, pendant la lecture des objectifs)
+
+```bash
+lab HL4
+```
+
+Les nœuds rejoignent l'anneau **l'un après l'autre** : `cass2` attend que `cass1` réponde, `cass3` attend `cass2`. Résultat attendu : `bd510-cass1`, `bd510-cass2` et `bd510-cass3` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 
@@ -130,19 +140,18 @@ Résultat attendu : `cass3` revient `UN`, puis la liste des indices se vide : l'
 
 ---
 
-## Partie F – Fin de journée, postes à 8 Go uniquement (2 min + attente)
+## Partie F – Ramener l'anneau à un nœud (3 min)
 
-Pour libérer la mémoire du jour 2, retirez proprement les nœuds 3 puis 2 de l'anneau : `decommission` transfère leurs données aux nœuds restants. L'option `--force` est nécessaire car les keyspaces système `system_distributed` (3 répliques) et `system_traces` (2 répliques) resteront sous-répliqués sur un anneau d'un seul nœud.
+Les hand-labs suivants (HL7a, HL8, HL9) utilisent `cass1` seul. Supprimez les keyspaces de HL4, puis retirez proprement les nœuds 3 et 2 de l'anneau :
 
 ```bash
 cql -e "DROP KEYSPACE hl4; DROP KEYSPACE hl4_rf1;"
-nt 3 decommission --force && nt 2 decommission --force
-nt status | grep -E '^(UN|DN)'
-docker stop bd510-cass3 bd510-cass2
-~/BD510/scripts/set-profiles.sh ""
+lab cassandra-solo
 ```
 
-Résultat attendu : un seul nœud `UN`. Sur un poste à 12 Go ou plus, **gardez les 3 nœuds** pour le jour 2.
+`lab cassandra-solo` lance `nodetool decommission --force` sur `cass3` puis sur `cass2` : chaque nœud transfère ses données aux nœuds restants, puis quitte l'anneau. L'option `--force` est nécessaire car les keyspaces système `system_distributed` (3 répliques) et `system_traces` (2 répliques) resteront sous-répliqués sur un anneau d'un seul nœud. Le script supprime ensuite les conteneurs et volumes de `cass2` et `cass3` : un nouveau `lab HL4` repartira de nœuds neufs.
+
+Résultat attendu : une seule ligne `UN`, celle de `cass1`. Si vous oubliez cette partie, le premier `lab` suivant qui utilise `cass1` (HL7a, HL8, HL9) retire lui-même `cass2` et `cass3`.
 
 ## Questions
 

@@ -2,6 +2,7 @@
 
 > Cinq démonstrations de 10 à 15 min, intégrées aux créneaux de cours de l'horogramme.
 > Environnement : le même que celui des stagiaires (`source ~/BD510/scripts/bd510-env.sh`), plus la pile du dépôt **crystalloide/HDD** pour HBase (D4).
+> Moteurs : `lab D1`, `lab D3`, `lab D5`… démarrent les moteurs de la démonstration et arrêtent les autres. Pour garder ceux qui tournent déjà (un hand-lab en cours sur le poste formateur), utilisez plutôt `lab ajoute <service>` (`lab liste` donne les services de chaque démo).
 > MongoDB a l'authentification activée : ouvrez toujours `mongosh` avec la fonction **`msh`** (utilisateur `bd510`, base `bd510`), jamais avec un simple `docker exec -it bd510-mongo mongosh`, qui se connecte sans compte et reçoit `Unauthorized`.
 
 | Démo | Moment | Diapositives v1.1 | Durée |
@@ -15,6 +16,8 @@
 ---
 
 ## D1 – Comptage de mots en map/reduce (MongoDB et Python)
+
+Démarrage : `lab D1` (MongoDB seul) ou `lab ajoute mongo`.
 
 ```bash
 msh
@@ -50,6 +53,8 @@ Message : `mapReduce` est déprécié dans MongoDB depuis la 5.0 au profit du pi
 ---
 
 ## D2 – Séries temporelles (collection time series MongoDB)
+
+Démarrage : `lab D2` (MongoDB seul) ou `lab ajoute mongo`.
 
 ```bash
 msh
@@ -87,19 +92,15 @@ Message : les 2 880 mesures sont regroupées en *buckets* compressés par capteu
 
 ## D3 – Bascule d'un replica set MongoDB
 
-Le replica set (`mongo-rs1` à `mongo-rs3`) appartient au profil Compose `rs`, qui n'est **pas** démarré par défaut. Il ajoute environ 1,5 Go de mémoire.
+Le replica set compte trois conteneurs `mongo-rs1` à `mongo-rs3` (1,5 Go de mémoire au plus), distincts du MongoDB des hand-labs.
 
-**Étape 1 – Démarrer le replica set** (avant la séance, 2 min) :
+**Étape 1 – Démarrer le replica set** (avant la séance, 1 min) :
 
 ```bash
-source ~/BD510/scripts/bd510-env.sh      # retire du shell une ancienne variable COMPOSE_PROFILES
-~/BD510/scripts/set-profiles.sh +rs      # ajoute le profil rs aux profils actifs
-cd ~/BD510/docker && docker compose up -d
-docker ps --format '{{.Names}}\t{{.Status}}' | grep mongo-rs
-docker logs bd510-mongo-rs-init
+lab D3
 ```
 
-Résultat attendu : `bd510-mongo-rs1`, `bd510-mongo-rs2` et `bd510-mongo-rs3` sont `Up`, et le journal de `bd510-mongo-rs-init` affiche `replica set rs0 initialise` (ce conteneur s'arrête ensuite : c'est normal). Si `set-profiles.sh` affiche un avertissement `ATTENTION : COMPOSE_PROFILES ... masque docker/.env`, lancez `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`.
+Résultat attendu : `bd510-mongo-rs1`, `bd510-mongo-rs2` et `bd510-mongo-rs3` sont `Up`, et la ligne `replica set rs0 initialise` s'affiche (`deja initialise` si le replica set a déjà servi). Le conteneur `bd510-mongo-rs-init` exécute cette initialisation puis s'arrête : c'est normal.
 
 **Étape 2 – Repérer le primaire** (en séance) :
 
@@ -139,11 +140,10 @@ docker exec "bd510-${TEMOIN}" mongosh --quiet --eval 'rs.status().members.map(m 
 
 Résultat attendu : l'ancien primaire revient comme `SECONDARY` ; il ne reprend pas sa place automatiquement.
 
-**Étape 6 – Libérer la mémoire** (après la démonstration) :
+**Étape 6 – Libérer la mémoire** (après la démonstration) : le prochain `lab` arrête le replica set, ou tout de suite :
 
 ```bash
-~/BD510/scripts/set-profiles.sh -rs
-cd ~/BD510/docker && docker compose stop mongo-rs1 mongo-rs2 mongo-rs3
+lab stop
 ```
 
 Message : élection en une dizaine de secondes (`electionTimeoutMillis` = 10 s), majorité de 2 votants sur 3 ; une écriture confirmée en `w: "majority"` survit à la bascule. Détails et questions : HL5.
@@ -173,7 +173,7 @@ Message : familles déclarées à la création, colonnes libres, plusieurs versi
 
 ## D5 – Une même donnée, cinq écritures et cinq lectures
 
-Profil du jour 2 démarré (`cassandra3,j2` ou `j2`).
+Démarrage : `lab D5` (Redis, MongoDB, Cassandra sur `cass1`, Neo4j, Elasticsearch : 5,38 Go au plus, poste formateur).
 
 ```bash
 rcli HSET client:42 nom Durand ville Lyon

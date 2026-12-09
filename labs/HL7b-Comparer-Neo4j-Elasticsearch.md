@@ -1,7 +1,7 @@
 ## BD510 – HL7b : comparer les moteurs (2/2) – Neo4j, Elasticsearch
 
 > **Chapitre 3 – Principaux acteurs** (diapositives 64 à 67 et 71 à 73 du support v1.1)
-> Prérequis : HL7a terminé, conteneurs `bd510-neo4j` et `bd510-elasticsearch` *healthy* – Durée : **25 min + 5 min de restitution**
+> Prérequis : HL7a terminé – Démarrage : `lab HL7b` (Neo4j, Elasticsearch) – Durée : **25 min + 5 min de restitution**
 > Blocs `cypher` → `cyp` (cypher-shell) ; blocs `bash` → terminal Ubuntu (fonction `es`).
 
 ## Objectifs
@@ -11,11 +11,14 @@
 
 ---
 
-## Partie A – Charger les données (3 min)
+## Partie A – Démarrer les deux moteurs et charger les données (4 min)
 
 ```bash
+lab HL7b
 ~/BD510/scripts/load-hl7.sh neo4j elasticsearch
 ```
+
+`lab HL7b` démarre `bd510-neo4j` et `bd510-elasticsearch` et arrête Redis, MongoDB et Cassandra : la grille de HL7a est déjà remplie pour eux.
 
 Résultat attendu : nœuds `Client` 50, `Commande` 300, `Produit` 20 ; `{"errors":false}` deux fois ; `{"count":50}` clients et `{"count":300}` commandes.
 

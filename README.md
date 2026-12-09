@@ -5,8 +5,8 @@ Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales 
 | | |
 |---|---|
 | Versions | **PostgreSQL 19**, **Redis 8.12**, **MongoDB 9.0**, **Cassandra 5.0**, **Neo4j 2026.10** (Community), **Elasticsearch 9.5.7** – Docker Engine 29.x + Compose v2 |
-| Poste stagiaire | VM **Ubuntu 24.04** sous Hyper-V **ou** **Ubuntu 24.04 sous WSL2** – 4 vCPU, **12 Go de RAM** recommandés (8 Go minimum), 40 Go de disque |
-| Architecture | un conteneur par moteur, Cassandra en anneau de 3 nœuds, replica set MongoDB optionnel ; authentification activée, ports publiés sur 127.0.0.1 uniquement |
+| Poste stagiaire | VM **Ubuntu 24.04** sous Hyper-V **ou** **Ubuntu 24.04 sous WSL2** – 4 vCPU, **8 Go de RAM** recommandés (6 Go minimum), 40 Go de disque |
+| Architecture | un conteneur par moteur, **démarrés hand-lab par hand-lab** (`lab HL4`) : 4 Go de mémoire au plus en même temps ; Cassandra en anneau de 3 nœuds pour HL4, replica set MongoDB optionnel ; authentification activée, ports publiés sur 127.0.0.1 uniquement |
 | Support | `BD510_Les_fondamentaux_du_NoSQL_v1.1.pptx` (les numéros de diapositives des labs renvoient à cette version) |
 
 ## Hand-labs
@@ -29,7 +29,6 @@ Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales 
 ## Démarrage rapide
 
 ```bash
-cd ~
 rm -Rf ~/BD510
 ```
 ```bash
@@ -46,26 +45,45 @@ find . \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +   # droits d'exéc
 ./scripts/check-prereqs.sh          # prérequis (HL00)
 ```
 ```bash
-source scripts/bd510-env.sh         # fonctions pg / rcli / msh / cql / nt / cyp / es
+source scripts/bd510-env.sh         # fonctions lab / pg / rcli / msh / cql / nt / cyp / es
 ```
 ```bash
-cd docker && docker compose up -d   # jour 1 : postgres, redis, mongo, cass1, cass2, cass3
+lab telecharge                      # images de tous les moteurs (~6 Go, une seule fois)
+```
+```bash
+lab HL1                             # démarre PostgreSQL seul, pour le premier hand-lab
 ```
 
-Jour 2 : `~/BD510/scripts/set-profiles.sh cassandra3,j2` (12 Go et plus) ou `j2` (8 Go), puis `docker compose up -d` (ajoute Neo4j et Elasticsearch).
+Au début de chaque hand-lab, `lab <lab>` démarre ses moteurs et arrête les autres (voir ci-dessous).
 
 Mots de passe : `bd510_passwords`. Interface Neo4j : <http://localhost:7474> (utilisateur `neo4j`).
 
-## Profils Docker Compose
+## Un hand-lab, ses moteurs
 
-| Profil | Services ajoutés | Utilisation |
+Seuls les moteurs du hand-lab en cours tournent. `lab <lab>` (script `scripts/lab.sh`) arrête les moteurs inutiles, puis démarre ceux du lab et attend qu'ils soient *healthy*. Les données des moteurs arrêtés restent dans leurs volumes : elles reviennent au prochain démarrage.
+
+| Commande | Moteurs démarrés | Limite mémoire |
 |---|---|---|
-| *(aucun)* | `postgres`, `redis`, `mongo`, `cass1` | HL1, HL2, HL3 |
-| `cassandra3` | `cass2`, `cass3` | HL4 ; jour 2 sur les postes à 12 Go et plus |
-| `j2` | `neo4j`, `elasticsearch` | HL7a, HL7b, HL8, HL9 |
-| `rs` | `mongo-rs1` à `mongo-rs3`, `mongo-rs-init` | HL5, démo D3 |
+| `lab HL1` | `postgres` | 0,25 Go |
+| `lab HL2` | `redis` | 0,38 Go |
+| `lab HL3` | `mongo` | 0,75 Go |
+| `lab HL4` | `cass1`, `cass2`, `cass3` (anneau de 3 nœuds, 3 à 5 min) | 3,75 Go |
+| `lab HL5` | `mongo-rs1` à `mongo-rs3` (replica set) | 1,5 Go |
+| `lab HL7a` | `redis`, `mongo`, `cass1` | 2,38 Go |
+| `lab HL7b` | `neo4j`, `elasticsearch` | 3 Go |
+| `lab HL8` | `cass1` | 1,25 Go |
+| `lab HL9` | `mongo`, `cass1`, `elasticsearch` (+ `lab ajoute neo4j` pour le bonus) | 4 Go (5 Go) |
+| `lab D1`, `lab D2` | `mongo` | 0,75 Go |
+| `lab D3` | `mongo-rs1` à `mongo-rs3` | 1,5 Go |
+| `lab D5` | `redis`, `mongo`, `cass1`, `neo4j`, `elasticsearch` (poste formateur) | 5,38 Go |
 
-Les profils actifs sont dans la variable `COMPOSE_PROFILES` de `docker/.env`, modifiée par `scripts/set-profiles.sh`.
+Ces limites sont des plafonds (`mem_limit`) : la consommation réelle est plus basse. Sur un poste de moins de 7 Gio, Elasticsearch reçoit 1,5 Go au lieu de 2 Go (`init-env.sh`).
+
+Autres commandes : `lab liste` (ce tableau), `lab etat` (conteneurs démarrés et mémoire utilisée), `lab ajoute <service>` (démarre sans rien arrêter), `lab stop` (arrête tout, données conservées), `lab verifie` (teste chaque moteur l'un après l'autre).
+
+Cassandra : HL4 utilise un anneau de 3 nœuds, les labs suivants `cass1` seul. En fin de HL4, `lab cassandra-solo` retire proprement `cass2` et `cass3` de l'anneau (`nodetool decommission`) ; si vous l'oubliez, le premier lab suivant qui utilise `cass1` le fait automatiquement.
+
+Chaque service appartient à un profil Compose (un par moteur) : `docker compose up -d` seul ne démarre donc rien (`no service selected`).
 
 ## Arborescence
 
@@ -76,7 +94,7 @@ BD510/
 │   ├── check-prereqs.sh       vérification du poste
 │   ├── init-env.sh            génère docker/.env (secrets, versions, mémoire)
 │   ├── bd510-env.sh           fonctions pg, rcli, msh, cql, nt, cyp, es, esbulk
-│   ├── set-profiles.sh        profils Compose actifs (jour 1, jour 2, replica set)
+│   ├── lab.sh                 démarre les moteurs d'un hand-lab et arrête les autres (lab HL4)
 │   ├── load-hl7.sh            chargement du jeu HL7 dans les 5 moteurs
 │   ├── csv2json.py            CSV -> NDJSON (MongoDB, _bulk) et RESP (Redis)
 │   ├── hl3_requete.py         requête MongoDB depuis Python (pymongo)

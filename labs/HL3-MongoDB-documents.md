@@ -1,7 +1,7 @@
 ## BD510 – HL3 : MongoDB, documents, index et pilote Python
 
 > **Chapitre 2 – Caractéristiques NoSQL** (diapositives 30, 36, 39, 59 et 82 du support v1.1)
-> Prérequis : conteneur `bd510-mongo` *healthy*, environnement `~/BD510/.venv` (HL00) – Durée : **25 min**
+> Prérequis : environnement `~/BD510/.venv` (HL00) – Démarrage : `lab HL3` (MongoDB seul) – Durée : **25 min**
 > Blocs `js` → session `mongosh` ouverte avec la commande `msh` (base `bd510`).
 
 ## Objectifs
@@ -10,6 +10,16 @@
 - Interroger des champs **imbriqués** et des **tableaux**, accepter des documents hétérogènes.
 - Mesurer l'effet d'un **index** avec `explain` : `COLLSCAN` puis `IXSCAN`.
 - Exécuter la même requête depuis un **langage classique** (Python, pilote `pymongo`).
+
+---
+
+## Démarrage (1 min)
+
+```bash
+lab HL3
+```
+
+Résultat attendu : `bd510-mongo` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 

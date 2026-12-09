@@ -2,11 +2,14 @@
 # BD510 - Les fondamentaux du NoSQL : environnement des hand-labs
 #   Moteurs : PostgreSQL (reference relationnelle), Redis, MongoDB, Cassandra,
 #             Neo4j, Elasticsearch - un conteneur par moteur
-#   Profils Compose (variable COMPOSE_PROFILES du fichier .env) :
-#     (aucun)     postgres, redis, mongo, cass1            -> HL1, HL2, HL3
-#     cassandra3  + cass2, cass3 (anneau de 3 noeuds)      -> HL4 (jour 1)
-#     j2          + neo4j, elasticsearch                   -> HL7a/b, HL8, HL9 (jour 2)
-#     rs          + replica set MongoDB de 3 membres       -> HL5 (optionnel), demo D3
+#   Un profil Compose par moteur : "docker compose up -d" seul ne demarre RIEN.
+#   Chaque hand-lab demarre uniquement ses moteurs avec scripts/lab.sh (fonction "lab") :
+#     lab HL1 -> postgres              lab HL7a -> redis, mongo, cass1
+#     lab HL2 -> redis                 lab HL7b -> neo4j, elasticsearch
+#     lab HL3 -> mongo                 lab HL8  -> cass1
+#     lab HL4 -> cass1, cass2, cass3   lab HL9  -> mongo, cass1, elasticsearch
+#     lab HL5 -> mongo-rs1 a 3         lab liste : tableau complet avec la memoire
+#   Les moteurs inutiles au lab sont arretes ; leurs donnees restent dans les volumes.
 #   Tous les ports sont publies sur ${BIND_IP} (127.0.0.1 par defaut) :
 #   une base de donnees n'est jamais exposee sur le reseau sans raison.
 #   Toutes les valeurs variables sont dans le fichier .env (scripts/init-env.sh).
@@ -16,6 +19,7 @@ name: bd510
 x-cassandra: &cassandra
   image: cassandra:${CASSANDRA_VERSION}
   restart: unless-stopped
+  profiles: ["cassandra"]
   mem_limit: ${CASSANDRA_MEM_LIMIT}
   environment:
     CASSANDRA_CLUSTER_NAME: bd510
@@ -26,10 +30,9 @@ x-cassandra: &cassandra
     CASSANDRA_NUM_TOKENS: "16"
     MAX_HEAP_SIZE: ${CASSANDRA_HEAP}
     HEAP_NEWSIZE: 128M
+  # Pas de memlock illimite : Cassandra verrouillerait toute sa memoire (mlockall) et serait
+  # tuee par la limite du conteneur. Le swap est desactive sur l'hote (HL00), ce qui suffit.
   ulimits:
-    memlock:
-      soft: -1
-      hard: -1
     nofile:
       soft: 100000
       hard: 100000
@@ -45,7 +48,7 @@ x-cassandra: &cassandra
 x-mongo-rs: &mongo-rs
   image: mongo:${MONGO_VERSION}
   restart: unless-stopped
-  profiles: ["rs"]
+  profiles: ["mongo-rs"]
   mem_limit: 512m
   command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
   networks:
@@ -59,6 +62,7 @@ services:
     image: postgres:${POSTGRES_VERSION}
     container_name: bd510-postgres
     restart: unless-stopped
+    profiles: ["postgres"]
     mem_limit: 256m
     environment:
       POSTGRES_USER: bd510
@@ -84,6 +88,7 @@ services:
     image: redis:${REDIS_VERSION}
     container_name: bd510-redis
     restart: unless-stopped
+    profiles: ["redis"]
     mem_limit: 384m
     command:
       - redis-server
@@ -116,6 +121,7 @@ services:
     image: mongo:${MONGO_VERSION}
     container_name: bd510-mongo
     restart: unless-stopped
+    profiles: ["mongo"]
     mem_limit: 768m
     command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
     environment:
@@ -137,8 +143,9 @@ services:
       start_period: 20s
 
   # ---------------------------------------------------------------------------
-  # Cassandra : anneau sans maitre (HL4 avec 3 noeuds ; HL7a, HL8, HL9)
+  # Cassandra : anneau sans maitre (HL4 avec 3 noeuds ; cass1 seul pour HL7a, HL8, HL9)
   # Les noeuds rejoignent l'anneau un par un (depends_on ... service_healthy).
+  # Fin de HL4 : "lab cassandra-solo" retire cass2 et cass3 de l'anneau (decommission).
   # ---------------------------------------------------------------------------
   cass1:
     <<: *cassandra
@@ -154,7 +161,6 @@ services:
     <<: *cassandra
     container_name: bd510-cass2
     hostname: cass2
-    profiles: ["cassandra3"]
     depends_on:
       cass1:
         condition: service_healthy
@@ -165,7 +171,6 @@ services:
     <<: *cassandra
     container_name: bd510-cass3
     hostname: cass3
-    profiles: ["cassandra3"]
     depends_on:
       cass2:
         condition: service_healthy
@@ -179,7 +184,7 @@ services:
     image: neo4j:${NEO4J_VERSION}
     container_name: bd510-neo4j
     restart: unless-stopped
-    profiles: ["j2"]
+    profiles: ["neo4j"]
     mem_limit: 1g
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
@@ -211,7 +216,7 @@ services:
     image: docker.elastic.co/elasticsearch/elasticsearch:${ES_VERSION}
     container_name: bd510-elasticsearch
     restart: unless-stopped
-    profiles: ["j2"]
+    profiles: ["elasticsearch"]
     mem_limit: ${ES_MEM_LIMIT}
     environment:
       discovery.type: single-node
@@ -245,7 +250,7 @@ services:
       start_period: 30s
 
   # ---------------------------------------------------------------------------
-  # Replica set MongoDB de 3 membres (profil rs : HL5 optionnel, demo D3)
+  # Replica set MongoDB de 3 membres (profil mongo-rs : HL5 optionnel, demo D3)
   # Sans authentification : reseau interne, aucun port publie.
   # ---------------------------------------------------------------------------
   mongo-rs1:
@@ -269,7 +274,7 @@ services:
   mongo-rs-init:
     image: mongo:${MONGO_VERSION}
     container_name: bd510-mongo-rs-init
-    profiles: ["rs"]
+    profiles: ["mongo-rs"]
     restart: "no"
     depends_on:
       - mongo-rs1

@@ -1,7 +1,7 @@
 ## BD510 – HL7a : comparer les moteurs (1/2) – Redis, MongoDB, Cassandra
 
 > **Chapitre 3 – Principaux acteurs** (diapositives 70 à 73 du support v1.1)
-> Prérequis : profils du jour 2 actifs (voir partie A) – Durée : **30 min**
+> Démarrage : `lab HL7a` (Redis, MongoDB, Cassandra sur `cass1`) – Durée : **30 min**
 > Jeu de données : `data/clients.csv` (50 clients) et `data/commandes_hl7.csv` (300 commandes).
 
 ## Objectifs
@@ -18,35 +18,14 @@ Pour chaque case : **possible ?** **simple ?** **index ou table supplémentaire 
 
 ---
 
-## Partie A – Démarrer le jour 2 et charger les données (5 min)
-
-Rechargez d'abord les fonctions d'aide (elles retirent du shell une éventuelle variable `COMPOSE_PROFILES` qui masquerait le fichier `docker/.env`) :
+## Partie A – Démarrer les trois moteurs et charger les données (5 min)
 
 ```bash
-source ~/BD510/scripts/bd510-env.sh
-```
-
-Poste à **12 Go ou plus** (anneau de 3 nœuds conservé) :
-
-```bash
-~/BD510/scripts/set-profiles.sh cassandra3,j2
-```
-
-Poste à **8 Go** (nœuds 2 et 3 retirés en fin de HL4) :
-
-```bash
-~/BD510/scripts/set-profiles.sh j2
-docker stop bd510-postgres
-```
-
-Puis, dans les deux cas :
-
-```bash
-cd ~/BD510/docker && docker compose up -d
+lab HL7a
 ~/BD510/scripts/load-hl7.sh redis mongo cassandra
 ```
 
-Vérifiez que `bd510-neo4j` et `bd510-elasticsearch` apparaissent dans `docker ps` (sinon : `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`).
+`lab HL7a` démarre `bd510-redis`, `bd510-mongo` et `bd510-cass1` (Cassandra sur un seul nœud) et arrête les autres moteurs. Si l'anneau de HL4 compte encore 3 nœuds, il retire d'abord `cass2` et `cass3` (environ 2 minutes, voir HL4, partie F).
 
 Résultat attendu du chargement : `errors: 0` pour Redis, `50 clients, 300 commandes` pour MongoDB, `50 rows imported` et `300 rows imported` pour Cassandra.
 

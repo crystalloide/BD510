@@ -1,7 +1,7 @@
 ## BD510 – HL9 : importer des données en masse
 
 > **Chapitre 4 – Mise en œuvre** (diapositives 94 à 96 et 99 du support v1.1)
-> Prérequis : profils du jour 2 actifs (HL7a), conteneurs `bd510-mongo`, `bd510-cass1`, `bd510-elasticsearch` *healthy* – Durée : **30 min**
+> Prérequis : keyspace `bd510` créé en HL7a – Démarrage : `lab HL9` (MongoDB, Cassandra sur `cass1`, Elasticsearch) – Durée : **30 min**
 > Source : `data/commandes.csv`, **10 000 commandes** (une ligne par commande et par produit).
 
 ## Objectifs
@@ -13,6 +13,16 @@
 ```bash
 head -3 ~/BD510/data/commandes.csv
 ```
+
+---
+
+## Démarrage (1 à 2 min, à lancer avant la partie A)
+
+```bash
+lab HL9
+```
+
+Résultat attendu : `bd510-mongo`, `bd510-cass1` et `bd510-elasticsearch` *(healthy)*. Les moteurs d'un hand-lab précédent sont arrêtés ; leurs données restent dans les volumes Docker.
 
 ---
 
@@ -94,7 +104,7 @@ Résultat attendu : `{"errors":false,"took":...}`, `"count":10000`, `date` déte
 | Cassandra | `cqlsh COPY` | | |
 | Elasticsearch | `_bulk` | | |
 
-**Pour aller plus loin – Neo4j** (`cyp`) :
+**Pour aller plus loin – Neo4j** (`cyp`), après `lab ajoute neo4j` (démarre Neo4j sans arrêter les autres moteurs, +1 Go) :
 
 ```cypher
 LOAD CSV WITH HEADERS FROM 'file:///commandes.csv' AS l

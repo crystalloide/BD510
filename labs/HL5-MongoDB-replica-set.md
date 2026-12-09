@@ -1,7 +1,7 @@
 ## BD510 – HL5 (optionnel) : replica set MongoDB, élection et w: "majority"
 
 > **Chapitres 2 et 3** (diapositives 41 et 58 du support v1.1) – à réaliser en autonomie après la formation, avec le même environnement
-> Prérequis : 1,5 Go de RAM libre – Durée : **20 min**
+> Démarrage : `lab HL5` (replica set de 3 membres, 1,5 Go) – Durée : **20 min**
 
 ## Objectifs
 
@@ -14,14 +14,10 @@
 ## Partie A – Démarrer le replica set (5 min)
 
 ```bash
-source ~/BD510/scripts/bd510-env.sh      # retire du shell une ancienne variable COMPOSE_PROFILES
-~/BD510/scripts/set-profiles.sh +rs
-cd ~/BD510/docker && docker compose up -d
-docker ps --format '{{.Names}}\t{{.Status}}' | grep mongo-rs
-docker logs bd510-mongo-rs-init
+lab HL5
 ```
 
-Résultat attendu : trois conteneurs `bd510-mongo-rs1` à `bd510-mongo-rs3` `Up`, et `replica set rs0 initialise`. Le conteneur `bd510-mongo-rs-init` s'arrête ensuite : c'est normal, il ne sert qu'une fois. Si `set-profiles.sh` affiche un avertissement sur `COMPOSE_PROFILES`, lancez `unset COMPOSE_PROFILES` puis de nouveau `docker compose up -d`.
+Résultat attendu : trois conteneurs `bd510-mongo-rs1` à `bd510-mongo-rs3` `Up`, et la ligne `replica set rs0 initialise` (ou `deja initialise` si le replica set a déjà servi). Le conteneur `bd510-mongo-rs-init` exécute cette initialisation puis s'arrête : c'est normal. Les autres moteurs sont arrêtés pendant ce lab ; leurs données sont conservées.
 
 ---
 
@@ -66,11 +62,12 @@ Résultat attendu : l'ancien primaire revient comme **secondaire**, rattrape son
 
 ---
 
-## Partie D – Arrêt (2 min)
+## Partie D – Arrêt (1 min)
+
+Le prochain `lab` arrête le replica set. Pour l'arrêter tout de suite :
 
 ```bash
-~/BD510/scripts/set-profiles.sh -rs
-cd ~/BD510/docker && docker compose stop mongo-rs1 mongo-rs2 mongo-rs3
+lab stop
 ```
 
 ## Questions

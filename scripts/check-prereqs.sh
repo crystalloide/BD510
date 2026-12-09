@@ -36,9 +36,10 @@ cpus=$(nproc)
 if (( cpus >= 4 )); then pass "${cpus} vCPU"; else attn "${cpus} vCPU (4 recommandes)"; fi
 
 mem_gib=$(awk '/MemTotal/ {printf "%d", $2/1024/1024 + 0.5}' /proc/meminfo)
-if (( mem_gib >= 11 )); then pass "${mem_gib} Gio de RAM"
-elif (( mem_gib >= 7 )); then attn "${mem_gib} Gio de RAM : profil reduit, liberez cass2 et cass3 en fin de HL4 (12 recommandes)"
-else fail "${mem_gib} Gio de RAM : insuffisant (minimum 8, 12 recommandes)"; fi
+# Les moteurs demarrent lab par lab (scripts/lab.sh) : 4 Go au plus en meme temps (HL9)
+if (( mem_gib >= 7 )); then pass "${mem_gib} Gio de RAM"
+elif (( mem_gib >= 6 )); then attn "${mem_gib} Gio de RAM : suffisant, sans marge (8 recommandes)"
+else fail "${mem_gib} Gio de RAM : insuffisant (minimum 6, 8 recommandes)"; fi
 
 avail_gb=$(df -BG --output=avail "${HOME}" | tail -1 | tr -dc '0-9')
 if (( avail_gb >= 20 )); then pass "Disque : ${avail_gb} Go libres"
@@ -84,7 +85,7 @@ else
 fi
 
 # --- Fichier .env --------------------------------------------------------------
-if [[ -f "${BD510_HOME}/docker/.env" ]]; then pass "docker/.env present ($(grep '^COMPOSE_PROFILES=' "${BD510_HOME}/docker/.env"))"
+if [[ -f "${BD510_HOME}/docker/.env" ]]; then pass "docker/.env present"
 else attn "docker/.env absent : ./scripts/init-env.sh"; fi
 
 # --- Ports --------------------------------------------------------------------

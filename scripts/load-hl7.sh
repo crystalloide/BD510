@@ -20,7 +20,7 @@ trap 'rm -rf "${TMP}"' EXIT
 engines=("$@")
 (( ${#engines[@]} )) || engines=(redis mongo cassandra neo4j elasticsearch)
 
-need() { docker ps --format '{{.Names}}' | grep -qx "$1" || { echo "Conteneur $1 arrete : demarrez-le (docker compose up -d)"; exit 1; }; }
+need() { docker ps --format '{{.Names}}' | grep -qx "$1" || { echo "Conteneur $1 arrete : lancez d'abord 'lab HL7a' (redis, mongo, cassandra) ou 'lab HL7b' (neo4j, elasticsearch)"; exit 1; }; }
 
 load_redis() {
   need bd510-redis

@@ -16,12 +16,13 @@ fi
 
 secret() { openssl rand -hex "$1"; }   # caracteres [0-9a-f] uniquement : aucun souci de quoting
 
-# Dimensionnement memoire selon la RAM disponible
+# Dimensionnement memoire selon la RAM disponible. Les moteurs demarrent lab par lab
+# (scripts/lab.sh) : 4 Go au plus en meme temps (HL9 : mongo + cass1 + elasticsearch).
 mem_gib=$(awk '/MemTotal/ {printf "%d", $2/1024/1024 + 0.5}' /proc/meminfo)
-if (( mem_gib >= 11 )); then
-  ES_HEAP=1g;    ES_MEM=2g;     PROFILE="standard (12 Go et plus)"
+if (( mem_gib >= 7 )); then
+  ES_HEAP=1g;    ES_MEM=2g;     PROFILE="standard (8 Go et plus)"
 else
-  ES_HEAP=768m;  ES_MEM=1536m;  PROFILE="reduit (8 Go) : liberez cass2 et cass3 en fin de HL4"
+  ES_HEAP=768m;  ES_MEM=1536m;  PROFILE="reduit (moins de 8 Go)"
 fi
 
 umask 077
@@ -30,9 +31,6 @@ cat > "${ENV_FILE}" <<EOF
 # BD510 - fichier .env genere le $(date '+%Y-%m-%d %H:%M') par scripts/init-env.sh
 # NE PAS COMMITER (contient des secrets) - il est exclu par .gitignore
 # =============================================================================
-# Profils actifs (scripts/set-profiles.sh) : jour 1 = cassandra3 ; jour 2 = cassandra3,j2
-COMPOSE_PROFILES=cassandra3
-
 # Versions des images (figer le correctif exact la veille de la session)
 POSTGRES_VERSION=19
 REDIS_VERSION=8.12
@@ -46,7 +44,7 @@ BIND_IP=127.0.0.1
 
 # Memoire - profil ${PROFILE} (RAM detectee : ${mem_gib} Gio)
 CASSANDRA_HEAP=512M
-CASSANDRA_MEM_LIMIT=1g
+CASSANDRA_MEM_LIMIT=1280m
 ES_HEAP=${ES_HEAP}
 ES_MEM_LIMIT=${ES_MEM}
 

@@ -12,9 +12,11 @@ cd "${BD510_HOME}/docker"
 read -r -p "Supprimer TOUTES les donnees des moteurs BD510 ? (oui/non) " answer
 [[ "${answer}" == "oui" ]] || { echo "Abandon."; exit 1; }
 
-docker compose --profile cassandra3 --profile j2 --profile rs down -v --remove-orphans
+profiles=()
+for p in postgres redis mongo cassandra neo4j elasticsearch mongo-rs; do profiles+=(--profile "${p}"); done
+docker compose "${profiles[@]}" down -v --remove-orphans
 if [[ "${1:-}" == "--all" ]]; then
   rm -f "${BD510_HOME}/docker/.env"
   echo "docker/.env supprime : relancez ./scripts/init-env.sh"
 fi
-echo "Environnement reinitialise. Redemarrage : cd ~/BD510/docker && docker compose up -d"
+echo "Environnement reinitialise. Redemarrage d'un lab : ~/BD510/scripts/lab.sh HL1"
