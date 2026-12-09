@@ -99,14 +99,21 @@ SELECT valeur, heure, capteur FROM bd510.alertes_par_jour
 
 Résultat attendu : les 5 plus fortes valeurs du 7 décembre, lues dans **une seule partition**, déjà triées. Dans une application, chaque mesure supérieure au seuil est écrite **dans les deux tables** (double écriture, au besoin en `BEGIN BATCH ... APPLY BATCH`).
 
+
+Quittez `cqlsh` avec `exit` :
+
+```cql
+exit
+```
+
 Taille des partitions (dans un terminal **bash**) :
 
 ```bash
 nt flush bd510
+```
+```bash
 nt tablestats bd510.mesures | grep -E 'Number of partitions|Compacted partition (maximum|mean) bytes'
 ```
-
-Quittez `cqlsh` avec `exit`.
 
 ## Questions
 
