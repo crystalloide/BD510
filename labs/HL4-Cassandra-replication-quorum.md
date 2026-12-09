@@ -172,6 +172,10 @@ Résultat attendu : `cass3` passe à `DN` (*Down*) après une dizaine de seconde
 Dans `cqlsh` (toujours connecté à `cass1`) :
 
 ```cql
+exit
+```
+
+```cql
 CONSISTENCY ALL;
 ```
 ```cql
