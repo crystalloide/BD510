@@ -119,6 +119,7 @@ Résultat attendu : `bd510-mongo-rs1`, `bd510-mongo-rs2` et `bd510-mongo-rs3` so
 **Étape 2 – Repérer le primaire** (en séance) :
 
 ```bash
+sleep 15
 PRIMAIRE=$(docker exec bd510-mongo-rs1 mongosh --quiet --eval 'db.hello().primary' | grep -o 'mongo-rs[1-3]')
 echo "Primaire : ${PRIMAIRE}"
 docker exec bd510-mongo-rs1 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
