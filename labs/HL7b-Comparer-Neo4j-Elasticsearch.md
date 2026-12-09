@@ -40,8 +40,6 @@ MATCH (c:Client {ville: 'Lyon'}) RETURN c.id, c.nom ORDER BY c.id;
 ```
 ```cypher
 MATCH (c:Client {id: 42})-[:A_PASSE]->(o:Commande)-[:CONTIENT]->(p:Produit)
-```
-```cypher
 RETURN o.id, o.date, p.nom, o.montant ORDER BY o.date;
 ```
 
