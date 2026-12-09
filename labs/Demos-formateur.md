@@ -207,6 +207,10 @@ disable 'clients'
 drop 'clients'
 ```
 
+```bash
+exit
+```
+
 Le prochain `lab` arrête HBase ; `lab stop` l'arrête tout de suite.
 
 Message : familles déclarées à la création, colonnes libres, plusieurs versions horodatées par cellule, `scan` sur une plage de clés triées : la table de la diapositive 63.
@@ -219,21 +223,52 @@ Démarrage : `lab D5` (Redis, MongoDB, Cassandra sur `cass1`, Neo4j, Elasticsear
 
 ```bash
 rcli HSET client:42 nom Durand ville Lyon
+```
+```bash
 rcli HGETALL client:42
+```
+```bash
 msh --eval 'db.demo.insertOne({ _id: 42, nom: "Durand", ville: "Lyon" }); db.demo.find({ ville: "Lyon" })'
+```
+```bash
 cql -e "CREATE KEYSPACE IF NOT EXISTS demo WITH replication = {'class': 'NetworkTopologyStrategy', 'dc1': 1};
         CREATE TABLE IF NOT EXISTS demo.clients (id int PRIMARY KEY, nom text, ville text);
         INSERT INTO demo.clients (id, nom, ville) VALUES (42, 'Durand', 'Lyon');
         SELECT * FROM demo.clients WHERE id = 42;"
+```
+```bash
 cyp "CREATE (:Demo {id: 42, nom: 'Durand', ville: 'Lyon'})"
+```
+```bash
 cyp "MATCH (c:Demo {ville: 'Lyon'}) RETURN c"
+```
+```bash
 es PUT '/demo/_doc/42?refresh=true' -d '{"nom": "Durand", "ville": "Lyon"}'
+```
+```bash
 es GET '/demo/_search?q=ville:lyon&filter_path=hits.hits._source'
 ```
 
 Message : même intention, cinq syntaxes ; Redis ne retrouve que par la clé, MongoDB par tout champ, Cassandra par la clé de partition, Neo4j par motif, Elasticsearch par le texte.
 
-Nettoyage : `rcli DEL client:42`, `msh --eval 'db.demo.drop()'`, `cql -e 'DROP KEYSPACE demo;'`, `cyp 'MATCH (c:Demo) DELETE c'`, `es DELETE /demo`.
+Nettoyage : 
+
+```bash
+rcli DEL client:42
+```
+```bash
+msh --eval 'db.demo.drop()'
+```
+```bash
+cql -e 'DROP KEYSPACE demo;
+```
+```bash
+cyp 'MATCH (c:Demo) DELETE c'`
+```
+```bash
+es DELETE /demo
+```
+
 
 Arrêt : 
 ```bash
