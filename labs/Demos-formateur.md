@@ -37,7 +37,7 @@ Résultat attendu : `chat 3`, `chien 2`, `oiseau 1`, exactement le schéma de la
 On ressort du shell mongosh : 
 
 ```bash
-msh
+exit
 ```
 
 Et on fait la même chose en python : 
