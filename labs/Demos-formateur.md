@@ -16,6 +16,11 @@
 
 ## D1 – Comptage de mots en map/reduce (MongoDB et Python)
 
+```bash
+cd ~/BD510
+docker exec -it bd510-mongo mongosh
+```
+
 ```js
 // msh
 db.phrases.drop()
