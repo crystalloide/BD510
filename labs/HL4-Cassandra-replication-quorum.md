@@ -112,6 +112,11 @@ Résultat attendu : avec `dc1: 3`, chaque nœud possède 100 % des données (`Ow
 ```bash
 for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf3 soldes $k)"; done
 ```
+
+```cql
+exit
+```
+
 ---
 
 ## Partie C – Niveaux de cohérence (6 min)
@@ -146,6 +151,10 @@ SELECT * FROM hl4.soldes WHERE compte = 'alice';
 ```
 
 Résultat attendu : la trace montre le coordinateur (`cass1`) qui envoie la mutation aux **3 répliques** (`Sending MUTATION_REQ message to /172...`) et attend 2 accusés de réception en `QUORUM`. Le niveau est un **paramètre de chaque requête**, pas du cluster.
+
+```cql
+exit
+```
 
 ---
 
@@ -191,6 +200,10 @@ Remplacez `xxx` par le compte hébergé sur `cass3` (partie B). Résultat attend
 ```
 
 puis l'écriture et la lecture en `QUORUM` **réussissent** (2 répliques vivantes sur 3), et la lecture en `ONE` du compte hébergé sur `cass3` **échoue** : avec un facteur de réplication de 1, un nœud perdu rend ses données indisponibles.
+
+```cql
+exit
+```
 
 Le coordinateur a gardé un **indice** (*hint*) pour `cass3` :
 
