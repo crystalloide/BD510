@@ -124,10 +124,20 @@ cql
 
 ```cql
 CONSISTENCY QUORUM;
+```
+```cql
 TRACING ON;
+```
+```cql
 INSERT INTO hl4.soldes (compte, solde) VALUES ('alice', 100);
+```
+```cql
 TRACING OFF;
+```
+```cql
 CONSISTENCY ALL;
+```
+```cql
 SELECT * FROM hl4.soldes WHERE compte = 'alice';
 ```
 
@@ -150,11 +160,23 @@ Dans `cqlsh` (toujours connecté à `cass1`) :
 
 ```cql
 CONSISTENCY ALL;
+```
+```cql
 INSERT INTO hl4.soldes (compte, solde) VALUES ('bob', 50);
+```
+```cql
 CONSISTENCY QUORUM;
+```
+```cql
 INSERT INTO hl4.soldes (compte, solde) VALUES ('bob', 50);
+```
+```cql
 SELECT * FROM hl4.soldes;
+```
+```cql
 CONSISTENCY ONE;
+```
+```cql
 SELECT * FROM hl4_rf1.soldes WHERE compte = 'xxx';
 ```
 
