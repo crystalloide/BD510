@@ -60,6 +60,8 @@ Résultat attendu : l'ancien primaire est `(not reachable/healthy)`, un **nouvea
 
 ```bash
 docker exec -it bd510-mongo-rs2 mongosh --quiet --eval 'db.getSiblingDB("hl5").ventes.insertOne({ _id: 2, produit: "Souris" }, { writeConcern: { w: "majority" } })'
+```
+```bash
 docker start bd510-mongo-rs1
 sleep 15
 docker exec -it bd510-mongo-rs1 mongosh --quiet --eval 'db.getMongo().setReadPref("secondaryPreferred"); print(rs.status().members.map(m => m.name + " " + m.stateStr)); print(db.getSiblingDB("hl5").ventes.countDocuments())'
