@@ -20,6 +20,10 @@
 Démarrage : `lab D1` (MongoDB seul) ou `lab ajoute mongo`.
 
 ```bash
+lab D1
+```
+
+```bash
 msh
 ```
 
