@@ -81,6 +81,18 @@ On sort :
 :exit
 ```
 
+Pour afficher le login / mot de passe à l'URL NEO4J : 
+
+```bash
+cat ~/BD510/docker/.env | grep NEO4J
+```
+
+ou :
+
+```bash
+bd510_passwords
+```
+
 > Interface graphique : <http://localhost:7474> dans le navigateur de la VM (utilisateur `neo4j`, mot de passe donné par `bd510_passwords`). Lancez `MATCH p=(:Client {id: 42})-[*1..2]->() RETURN p` pour voir le voisinage du client.
 
 
