@@ -103,8 +103,8 @@ function plan(filtre) {
     renvoyes: e.executionStats.nReturned
   };
 }
-const q = { "client.ville": "Lille", total: { $gt: 290 } };
-plan(q)
+const query = { "client.ville": "Lille", total: { $gt: 290 } };
+plan(query)
 ```
 
 Résultat attendu : étape `COLLSCAN`, **50 003** documents examinés pour **249** renvoyés.
@@ -113,7 +113,7 @@ Créez un index composé (égalité d'abord, intervalle ensuite) et recommencez 
 
 ```js
 db.commandes.createIndex({ "client.ville": 1, total: 1 })
-plan(q)
+plan(query)
 ```
 
 Résultat attendu : étapes `FETCH` et `IXSCAN`, **249** documents examinés pour 249 renvoyés.
