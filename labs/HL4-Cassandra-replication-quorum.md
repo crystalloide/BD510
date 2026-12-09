@@ -123,6 +123,10 @@ cql
 ```
 
 ```cql
+CONSISTENCY;
+```
+
+```cql
 CONSISTENCY QUORUM;
 ```
 ```cql
@@ -157,10 +161,6 @@ sleep 15; nt status | grep -E '^(UN|DN)'
 Résultat attendu : `cass3` passe à `DN` (*Down*) après une dizaine de secondes, le temps que le **détecteur de pannes** du gossip le déclare absent.
 
 Dans `cqlsh` (toujours connecté à `cass1`) :
-
-```cql
-CONSISTENCY;
-```
 
 ```cql
 CONSISTENCY ALL;
