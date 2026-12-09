@@ -29,6 +29,9 @@ Hand-labs de la formation **BD510** (2 jours, 14 h) : manipuler les principales 
 ## Démarrage rapide
 
 ```bash
+cd ~/
+```
+```bash
 rm -Rf ~/BD510
 ```
 ```bash
