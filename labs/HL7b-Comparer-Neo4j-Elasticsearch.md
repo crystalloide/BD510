@@ -43,7 +43,13 @@ MATCH (c:Client {id: 42})-[:A_PASSE]->(o:Commande)-[:CONTIENT]->(p:Produit)
 RETURN o.id, o.date, p.nom, o.montant ORDER BY o.date;
 ```
 
-R2 parcourt tous les nœuds `Client` : créez un index et vérifiez le plan.
+R2 parcourt tous les nœuds `Client` : 
+
+```cypher
+EXPLAIN MATCH (c:Client {ville: 'Lyon'}) RETURN c.id;
+```
+
+Créez un index et re-vérifiez le plan :
 
 ```cypher
 CREATE INDEX client_ville IF NOT EXISTS FOR (c:Client) ON (c.ville);
