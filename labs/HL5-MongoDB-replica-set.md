@@ -39,6 +39,9 @@ db.getSiblingDB("hl5").ventes.insertOne({ _id: 1, produit: "Clavier" }, { writeC
 
 Résultat attendu : un `PRIMARY` et deux `SECONDARY`, 3 votants ; l'écriture est confirmée quand **2 membres sur 3** l'ont enregistrée. Notez le nom du primaire, puis quittez (`exit`).
 
+```js
+exit
+```
 ---
 
 ## Partie C – Panne du primaire (8 min)
