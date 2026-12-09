@@ -138,6 +138,10 @@ On  démarre Neo4j sans arrêter les autres moteurs (+1 Go) :
 lab ajoute neo4j
 ```
 
+```bash
+cyp
+```
+
 ```cypher
 LOAD CSV WITH HEADERS FROM 'file:///commandes.csv' AS l
 MATCH (c:Client {id: toInteger(l.client_id)})
