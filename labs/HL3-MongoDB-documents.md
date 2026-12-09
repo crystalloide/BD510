@@ -124,6 +124,15 @@ Résultat attendu : étapes `FETCH` et `IXSCAN`, **249** documents examinés pou
 
 Dans un terminal **bash** :
 
+Si besoin : 
+```bash
+sudo apt install python3.12-venv
+```
+
+```bash
+python3 -m venv ~/BD510/.venv && ~/BD510/.venv/bin/pip install pymongo
+```
+
 ```bash
 ~/BD510/.venv/bin/python ~/BD510/scripts/hl3_requete.py Lille 290
 ```
