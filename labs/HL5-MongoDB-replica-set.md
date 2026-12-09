@@ -29,7 +29,11 @@ docker exec -it bd510-mongo-rs1 mongosh --quiet
 
 ```js
 rs.status().members.map(m => ({ membre: m.name, etat: m.stateStr, sante: m.health }))
+```
+```js
 rs.conf().members.map(m => ({ membre: m.host, votes: m.votes, priorite: m.priority }))
+```
+```js
 db.getSiblingDB("hl5").ventes.insertOne({ _id: 1, produit: "Clavier" }, { writeConcern: { w: "majority" } })
 ```
 
