@@ -260,7 +260,7 @@ rcli DEL client:42
 msh --eval 'db.demo.drop()'
 ```
 ```bash
-cql -e 'DROP KEYSPACE demo;
+cql -e 'DROP IF EXISTS KEYSPACE demo';
 ```
 ```bash
 cyp 'MATCH (c:Demo) DELETE c'`
