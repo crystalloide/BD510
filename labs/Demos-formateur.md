@@ -31,7 +31,16 @@ db.phrases.aggregate([
 ])
 ```
 
+
 Résultat attendu : `chat 3`, `chien 2`, `oiseau 1`, exactement le schéma de la diapositive 46. Le même calcul en Python, étape par étape :
+
+On ressort du shell mongosh : 
+
+```bash
+msh
+```
+
+Et on fait la même chose en python : 
 
 ```bash
 python3 - <<'EOF'
