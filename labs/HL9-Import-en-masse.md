@@ -138,7 +138,7 @@ On  démarre Neo4j sans arrêter les autres moteurs (+1 Go) :
 lab ajoute neo4j
 ```
 
-```bash
+```cypher
 cyp
 ```
 
@@ -150,6 +150,12 @@ MERGE (o:Commande {id: toInteger(l.commande_id)})
   SET o.date = date(l.date), o.montant = toFloat(l.montant), o.statut = l.statut
 MERGE (c)-[:A_PASSE]->(o)
 MERGE (o)-[:CONTIENT]->(p);
+```
+
+On sort : 
+
+```cypher
+:exit
 ```
 
 ## Solution
