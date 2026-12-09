@@ -104,13 +104,22 @@ Préparation (avant la séance, 1,5 Go de RAM) : `~/BD510/scripts/set-profiles.s
 
 ```bash
 docker exec -it bd510-mongo-rs1 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
+```
+```bash
 docker stop bd510-mongo-rs1        # si mongo-rs1 est le primaire
 sleep 12
 docker exec -it bd510-mongo-rs2 mongosh --quiet --eval 'rs.status().members.map(m => m.name + " " + m.stateStr)'
+```
+```bash
 docker start bd510-mongo-rs1
 ```
 
 Message : élection en une dizaine de secondes (`electionTimeoutMillis` = 10 s), majorité de 2 votants sur 3. Détails et questions : HL5.
+
+
+```bash
+exit
+```
 
 ---
 
