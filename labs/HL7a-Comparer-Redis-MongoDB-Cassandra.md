@@ -41,7 +41,11 @@ Modèles chargés :
 
 ```bash
 rcli HGETALL client:42
+```
+```bash
 rcli LRANGE client:42:commandes 0 -1
+```
+```bash
 rcli HGETALL commande:66
 ```
 
@@ -63,10 +67,20 @@ msh
 
 ```js
 db.clients.findOne({ _id: 42 })
+```
+```js
 db.clients.find({ ville: "Lyon" }, { nom: 1 }).sort({ _id: 1 })
+```
+```js
 db.commandes.find({ client_id: 42 }, { date: 1, produit: 1, montant: 1 }).sort({ date: 1 })
+```
+```js
 db.commandes.find({ client_id: 42 }).explain("executionStats").executionStats.totalDocsExamined
+```
+```js
 db.commandes.createIndex({ client_id: 1 })
+```
+```js
 db.commandes.find({ client_id: 42 }).explain("executionStats").executionStats.totalDocsExamined
 ```
 
@@ -82,8 +96,14 @@ cql
 
 ```cql
 USE bd510;
+```
+```cql
 SELECT * FROM clients WHERE client_id = 42;
+```
+```cql
 SELECT * FROM commandes_par_client WHERE client_id = 42;
+```
+```cql
 SELECT client_id, nom FROM clients WHERE ville = 'Lyon';
 ```
 
@@ -97,7 +117,11 @@ Trois solutions, à comparer :
 
 ```cql
 SELECT client_id, nom FROM clients WHERE ville = 'Lyon' ALLOW FILTERING;
+```
+```cql
 CREATE INDEX IF NOT EXISTS clients_ville ON clients (ville) USING 'sai';
+```
+```cql
 SELECT client_id, nom FROM clients WHERE ville = 'Lyon';
 ```
 
