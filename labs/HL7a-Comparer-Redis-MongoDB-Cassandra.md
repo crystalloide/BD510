@@ -39,13 +39,13 @@ Modèles chargés :
 
 ## Partie B – Redis (8 min)
 
-Pour R1 : 
+Pour R1 : un client par son identifiant (42)
 
 ```bash
 rcli HGETALL client:42
 ```
 
-Pour R2, pas de requête par contenu : il faut parcourir toutes les clés (notez le filtre sur le nom de clé, la liste `client:42:commandes` partage le préfixe).
+Pour R2,  les clients d'une ville (Lyon) => pas de requête par contenu : il faut parcourir toutes les clés (notez le filtre sur le nom de clé, la liste `client:42:commandes` partage le préfixe).
 
 ```bash
 for k in $(rcli --scan --pattern 'client:*' | grep -E '^client:[0-9]+$'); do
@@ -53,7 +53,7 @@ for k in $(rcli --scan --pattern 'client:*' | grep -E '^client:[0-9]+$'); do
 done | sort -t: -k2 -n
 ```
 
-Pour R3 : 
+Pour R3 : les commandes d'un client (42) 
 
 ```bash
 rcli LRANGE client:42:commandes 0 -1
