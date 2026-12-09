@@ -67,8 +67,15 @@ exit
 Le jeton (*token*) est le hachage Murmur3 de la clé de partition : c'est lui qui la place sur l'anneau. Dans un terminal **bash** :
 
 ```bash
+nt status hl4
+```
+```bash
 nt status hl4 | grep UN
+```
+```bash
 for k in alice bob carole david emma; do echo "$k -> $(nt getendpoints hl4_rf1 soldes $k)"; done
+```
+```bash
 nt getendpoints hl4 soldes alice
 ```
 
