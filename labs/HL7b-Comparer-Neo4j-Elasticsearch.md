@@ -36,7 +36,11 @@ Résultat attendu : nœuds `Client` 50, `Commande` 300, `Produit` 20 ; `{"errors
 - `{"errors":false}` est la réponse de l'API de chargement en masse d'Elasticsearch (`_bulk`), une fois par index (`clients`, `commandes`) : aucun document n'a été rejeté.
 - `{"count":…}` est la réponse de l'API `_count` : le nombre de documents présents dans chaque index.
 
-Modèle du graphe : `(:Client)-[:A_PASSE]->(:Commande)-[:CONTIENT]->(:Produit)`. Côté Elasticsearch, il n'y a pas de relation : chaque document de l'index `commandes` recopie l'identifiant du client (`client_id`) et le nom du produit (`produit`). On dit que les données sont **dénormalisées**.
+Modèle du graphe : `(:Client)-[:A_PASSE]->(:Commande)-[:CONTIENT]->(:Produit)`. 
+
+Côté Elasticsearch, il n'y a pas de relation : chaque document de l'index `commandes` recopie l'identifiant du client (`client_id`) et le nom du produit (`produit`). 
+
+On dit que les données sont **dénormalisées**.
 
 ---
 
@@ -46,7 +50,9 @@ Modèle du graphe : `(:Client)-[:A_PASSE]->(:Commande)-[:CONTIENT]->(:Produit)`.
 cyp
 ```
 
-`cyp` ouvre `cypher-shell`, le client en ligne de commande de Neo4j, déjà connecté et authentifié. L'invite est du type `neo4j@neo4j>` (utilisateur@base).
+`cyp` ouvre `cypher-shell`, le client en ligne de commande de Neo4j, déjà connecté et authentifié. 
+
+L'invite est du type `neo4j@neo4j>` (utilisateur@base).
 
 ```cypher
 MATCH (c:Client {id: 42}) RETURN c.prenom, c.nom, c.ville;
