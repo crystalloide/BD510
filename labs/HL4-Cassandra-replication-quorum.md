@@ -314,7 +314,7 @@ total 0
 Les hand-labs suivants (HL7a, HL8, HL9) utilisent `cass1` seul. Supprimez les keyspaces de HL4, puis retirez proprement les nœuds 3 et 2 de l'anneau :
 
 ```bash
-cql -e "DROP KEYSPACE hl4_rf1; DROP KEYSPACE hl4_rf1;"
+cql -e "DROP KEYSPACE hl4_rf1; DROP KEYSPACE hl4_rf3;"
 lab cassandra-solo
 ```
 
