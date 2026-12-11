@@ -15,10 +15,15 @@ Espace de clés (table de hachage)        Objets en mémoire
 
 ### 1. L'espace de clés : un grand dictionnaire
 
-Chaque base Redis est une table de hachage géante. Chaque entrée associe un nom de clé à un petit objet qui indique le type (hash, liste…), l'encodage interne et l'adresse des données. `client:42`, `commande:66` et `client:42:commandes` sont donc trois entrées totalement indépendantes :
-
-- les `:` ne sont qu'une convention de nommage : Redis n'a ni table, ni dossier, ni lien entre ces clés ;
-- les durées de vie (TTL) sont rangées à part, dans une seconde table.
+> Chaque base Redis est une table de hachage géante.
+> 
+> Chaque entrée associe un nom de clé à un petit objet qui indique le type (hash, liste…), l'encodage interne et l'adresse des données.
+> 
+> `client:42`, `commande:66` et `client:42:commandes` sont donc trois entrées totalement indépendantes :
+>
+>- les `:` ne sont qu'une convention de nommage : Redis n'a ni table, ni dossier, ni lien entre ces clés ;
+>  
+>- les durées de vie (TTL) sont rangées à part, dans une seconde table.
 
 ### 2. Les hash `client:<id>` et `commande:<id>` : un listpack
 
