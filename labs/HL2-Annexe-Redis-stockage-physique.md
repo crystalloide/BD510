@@ -1,6 +1,8 @@
-## Redis : comment sont stockés physiquement `client:<id>`, `commande:<id>` et `client:<id>:commandes`
+### Redis : comment sont stockés physiquement `client:<id>`, `commande:<id>` et `client:<id>:commandes`
 
-Les trois structures sont en mémoire vive (RAM), et le chemin pour y arriver est le même pour les trois. Le disque ne sert qu'à les sauvegarder.
+> Les trois structures sont en mémoire vive (RAM), et le chemin pour y arriver est le même pour les trois.
+>
+> Le disque ne sert qu'à les sauvegarder.
 
 ```text
 Espace de clés (table de hachage)        Objets en mémoire
