@@ -1,7 +1,9 @@
 ## BD510 – HL4 : Cassandra, réplication, hachage cohérent et quorum
 
 > **Chapitre 2 – Caractéristiques NoSQL** (diapositives 41, 43 à 45, 47, 48 et 60 du support v1.1)
+> 
 > Démarrage : `lab HL4` (anneau de 3 nœuds Cassandra, 3 à 5 min) – Durée : **30 min**
+> 
 > Blocs `cql` → session `cqlsh` ouverte avec `cql` (nœud 1) ; blocs `bash` → terminal Ubuntu.
 
 ## Objectifs
