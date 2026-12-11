@@ -27,15 +27,25 @@ Espace de clés (table de hachage)        Objets en mémoire
 
 ### 2. Les hash `client:<id>` et `commande:<id>` : un listpack
 
-Un petit hash n'est pas stocké comme une vraie table de hachage. Redis utilise un **listpack**, c'est-à-dire un seul bloc de mémoire contigu :
+Un petit hash n'est pas stocké comme une vraie table de hachage. 
+
+Redis utilise un **listpack**, c'est-à-dire un seul bloc de mémoire contigu :
 
 - un en-tête de 6 octets (taille totale, nombre d'éléments) ;
 - puis les champs et les valeurs à la suite (`nom`, `Durand`, `prenom`, `Marie`…), chaque élément portant sa propre longueur ;
 - un octet de fin.
 
-Les valeurs qui sont des nombres entiers, comme `42`, sont stockées en binaire sur 1 à 9 octets, pas sous forme de texte. Un `HGET client:42 ville` parcourt donc le bloc du début à la fin. C'est très rapide, parce que le bloc est petit et tient dans le cache du processeur.
+Les valeurs qui sont des nombres entiers, comme `42`, sont stockées en binaire sur 1 à 9 octets, pas sous forme de texte. 
 
-Redis passe à une vraie table de hachage dès que le hash dépasse 512 champs, ou dès qu'une valeur dépasse 64 octets. Ce sont les réglages par défaut `hash-max-listpack-entries` et `hash-max-listpack-value`. Mesure faite sur un Redis 7.0 :
+Un `HGET client:42 ville` parcourt donc le bloc du début à la fin. 
+
+C'est très rapide, parce que le bloc est petit et tient dans le cache du processeur.
+
+Redis passe à une vraie table de hachage dès que le hash dépasse 512 champs, ou dès qu'une valeur dépasse 64 octets. 
+
+Ce sont les réglages par défaut `hash-max-listpack-entries` et `hash-max-listpack-value`. 
+
+**Mesure faite sur un Redis 7.0 :**
 
 | Contenu du hash `client:42` | Encodage | Mémoire occupée |
 |---|---|---|
