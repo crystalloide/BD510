@@ -1,7 +1,9 @@
 ## BD510 – HL7a : comparer les moteurs (1/2) – Redis, MongoDB, Cassandra
 
 > **Chapitre 3 – Principaux acteurs** (diapositives 70 à 73 du support v1.1)
+> 
 > Démarrage : `lab HL7a` (Redis, MongoDB, Cassandra sur `cass1`) – Durée : **30 min**
+> 
 > Jeu de données : `data/clients.csv` (50 clients) et `data/commandes_hl7.csv` (300 commandes).
 
 ## Objectifs
