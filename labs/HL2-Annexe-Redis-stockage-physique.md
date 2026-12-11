@@ -56,11 +56,19 @@ Cette conversion ne se fait que dans ce sens : un hash ne redevient pas listpack
 
 ### 3. La liste `client:<id>:commandes` : un listpack, puis une quicklist
 
-Depuis Redis 7.2, une petite liste est elle aussi un simple listpack. Le lab tourne en Redis 8, donc `66`, `69`, `70`, `118` et `277` y sont stockés comme de petits entiers de quelques octets chacun.
+Depuis Redis 7.2, une petite liste est elle aussi un simple listpack. 
 
-Quand la liste grossit, Redis la transforme en **quicklist** : une liste chaînée de blocs, chaque bloc étant un listpack de 8 Ko au maximum (réglage `list-max-listpack-size -2`). Ajouter un élément à une extrémité reste donc immédiat, quelle que soit la longueur de la liste. Sur Redis 7.0, `OBJECT ENCODING` affiche `quicklist` même pour une petite liste.
+Le lab tourne en Redis 8, donc `66`, `69`, `70`, `118` et `277` y sont stockés comme de petits entiers de quelques octets chacun.
 
-> Point important pour les stagiaires : la liste contient seulement la valeur `66`. Le lien vers la clé `commande:66` n'existe que dans le code de l'application.
+Quand la liste grossit, Redis la transforme en **quicklist** : une liste chaînée de blocs, chaque bloc étant un listpack de 8 Ko au maximum (réglage `list-max-listpack-size -2`).
+
+Ajouter un élément à une extrémité reste donc immédiat, quelle que soit la longueur de la liste. 
+
+Sur Redis 7.0, `OBJECT ENCODING` affiche `quicklist` même pour une petite liste.
+
+> Point important pour les stagiaires : la liste contient seulement la valeur `66`.
+> 
+> Le lien vers la clé `commande:66` n'existe que dans le code de l'application.
 
 ### 4. Sur disque
 
